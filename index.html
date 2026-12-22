@@ -102,7 +102,7 @@ nav a:not(.btn):hover{color:var(--g)}
 .step p{margin:0;font-size:15px}
 .note{margin-top:26px;background:var(--b);color:var(--c);border-radius:20px;padding:22px 26px;display:flex;gap:16px;align-items:center}
 .note b{color:var(--gl)}
-.note .ic{font-size:30px}
+.note .ic{font-size:30px;color:var(--gl);display:flex}
 /* guias */
 .guides{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
 .gcard{background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 14px rgba(116,7,42,.07);text-align:center}
@@ -136,7 +136,7 @@ nav a:not(.btn):hover{color:var(--g)}
 .ser .day{font-family:Cz;font-weight:700;letter-spacing:.25em;font-size:11.5px;color:var(--gl)}
 .ser h3{color:var(--c);font-size:25px;margin:8px 0 6px}
 .ser p{margin:0;font-size:14.5px;opacity:.9}
-.ser .em{position:absolute;right:16px;top:14px;font-size:30px;opacity:.85}
+.ser .em{position:absolute;right:18px;top:18px;font-size:30px;opacity:.9;color:var(--gl)}
 /* faq */
 .faq{max-width:820px;margin:30px auto 0}
 details{background:#fff;border-radius:16px;margin-bottom:12px;padding:4px 22px}
@@ -152,7 +152,7 @@ details p{margin:0 0 18px;font-size:15.5px}
 .clinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:820px;margin:30px auto 0}
 .clinks a{display:block;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(227,197,142,.4);border-radius:18px;padding:20px}
 .clinks a:hover{background:rgba(255,255,255,.14)}
-.clinks .ic{font-size:28px}
+.clinks .ic{font-size:28px;color:var(--gl);height:36px;display:flex;align-items:center;justify-content:center}
 .clinks b{display:block;font-family:Cz;letter-spacing:.15em;font-size:12px;color:var(--gl);margin:6px 0 2px}
 footer{background:var(--b2);color:rgba(251,246,239,.75);font-size:13px;text-align:center;padding:30px 20px 40px}
 footer img{height:46px;width:auto;margin:0 auto 12px}
@@ -184,7 +184,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 .gf .btn{width:100%;justify-content:center}
 .gf .err{color:#a0122e;font-size:13.5px;margin:-6px 0 12px}
 .gf .ok{text-align:center;padding:10px 0}
-.gf .ok .big{font-size:44px;line-height:1;margin-bottom:8px}
+.gf .ok .big{font-size:34px;line-height:1;margin-bottom:10px;color:var(--g)}
 .gf .ok h4{font-family:Cg;font-size:26px;color:var(--b);margin:0 0 8px}
 .gf .opt{font-weight:400;color:#8a7a70}
 .box.md{height:auto;max-height:94vh;width:min(640px,100%)}
@@ -295,11 +295,11 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
     <h2>¿A dónde <i>soñáis ir?</i></h2>
     <p class="lead">Pulsa en tu destino, rellena el cuestionario en un par de minutos y te preparo un presupuesto personalizado.</p>
     <div class="grid dest">
-      <div class="dcard reveal"><div class="top t1"><span>🏰</span><img src="img/destinos/paris.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland París</h3><p>La magia Disney a dos horas de avión. Perfecto para una escapada en familia o en pareja.</p><button class="btn small" data-form="paris">Presupuesto ✦</button></div></div>
-      <div class="dcard reveal"><div class="top t2"><span>🌴</span><img src="img/destinos/walt-disney-world.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Walt Disney World</h3><p>Orlando, Florida: 4 parques, 2 parques acuáticos y el viaje Disney más completo.</p><button class="btn small" data-form="wdw">Presupuesto ✦</button></div></div>
-      <div class="dcard reveal"><div class="top t3"><span>🌍</span><img src="img/destinos/universal-orlando.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Universal Orlando</h3><p>Emoción, montañas rusas y mundos de película. Combínalo con Disney en el mismo viaje.</p><button class="btn small" data-form="universal">Presupuesto ✦</button></div></div>
-      <div class="dcard reveal"><div class="top t4"><span>🚢</span><img src="img/destinos/crucero-disney.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Crucero Disney</h3><p>Entretenimiento, personajes y destinos increíbles sin tener que hacer y deshacer maletas.</p><button class="btn small" data-form="crucero">Presupuesto ✦</button></div></div>
-      <div class="dcard reveal"><div class="top t5"><span>🌞</span><img src="img/destinos/disneyland-california.jpg" style="object-position:82% center" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland California</h3><p>El primer parque Disney del mundo. Ideal dentro de una ruta por California.</p><button class="btn small" data-form="california">Presupuesto ✦</button></div></div>
+      <div class="dcard reveal"><div class="top t1"><img src="img/destinos/paris.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland París</h3><p>La magia Disney a dos horas de avión. Perfecto para una escapada en familia o en pareja.</p><button class="btn small" data-form="paris">Presupuesto ✦</button></div></div>
+      <div class="dcard reveal"><div class="top t2"><img src="img/destinos/walt-disney-world.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Walt Disney World</h3><p>Orlando, Florida: 4 parques, 2 parques acuáticos y el viaje Disney más completo.</p><button class="btn small" data-form="wdw">Presupuesto ✦</button></div></div>
+      <div class="dcard reveal"><div class="top t3"><img src="img/destinos/universal-orlando.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Universal Orlando</h3><p>Emoción, montañas rusas y mundos de película. Combínalo con Disney en el mismo viaje.</p><button class="btn small" data-form="universal">Presupuesto ✦</button></div></div>
+      <div class="dcard reveal"><div class="top t4"><img src="img/destinos/crucero-disney.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Crucero Disney</h3><p>Entretenimiento, personajes y destinos increíbles sin tener que hacer y deshacer maletas.</p><button class="btn small" data-form="crucero">Presupuesto ✦</button></div></div>
+      <div class="dcard reveal"><div class="top t5"><img src="img/destinos/disneyland-california.jpg" style="object-position:82% center" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland California</h3><p>El primer parque Disney del mundo. Ideal dentro de una ruta por California.</p><button class="btn small" data-form="california">Presupuesto ✦</button></div></div>
     </div>
   </div>
 </section>
@@ -314,7 +314,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
       <div class="step reveal"><h3>Reservamos</h3><p>Cuando lo tengas claro, gestiono la reserva y te acompaño con los pagos y los plazos.</p></div>
       <div class="step reveal"><h3>A disfrutar</h3><p>Antes de salir te envío la documentación y mis consejos. Durante el viaje sigo a un mensaje de distancia.</p></div>
     </div>
-    <div class="note reveal"><div class="ic">💛</div><div><b>Mi asesoramiento no tiene coste extra para ti.</b> Trabajo con los proveedores oficiales de viajes y tú pagas el mismo precio que si lo reservaras por tu cuenta, pero con alguien que se ocupa de todo.</div></div>
+    <div class="note reveal"><div class="ic"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div><b>Mi asesoramiento no tiene coste extra para ti.</b> Trabajo con los proveedores oficiales de viajes y tú pagas el mismo precio que si lo reservaras por tu cuenta, pero con alguien que se ocupa de todo.</div></div>
   </div>
 </section>
 
@@ -385,10 +385,10 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
     <h2>Mis series <i>de cada semana</i></h2>
     <p class="lead">Consejos, hoteles, restaurantes y atracciones. Sígueme en <a href="https://www.instagram.com/magicbysoraya/" target="_blank" rel="noopener"><b style="color:var(--b)">@magicbysoraya</b></a>.</p>
     <div class="grid series">
-      <div class="ser reveal"><span class="em">🏨</span><div class="day">LUNES</div><h3>Hotel de la semana</h3><p>Te enseño un hotel cada semana, de más económico a más exclusivo.</p></div>
-      <div class="ser reveal"><span class="em">✨</span><div class="day">MARTES</div><h3>Consejo Magic</h3><p>Trucos y errores que evitar para que tu viaje sea perfecto.</p></div>
-      <div class="ser reveal"><span class="em">🍽️</span><div class="day">JUEVES</div><h3>¿Dónde comemos?</h3><p>Comida rápida, buffets y restaurantes con servicio en mesa.</p></div>
-      <div class="ser reveal"><span class="em">🎢</span><div class="day">VIERNES</div><h3>¿Me subo o no me subo?</h3><p>Puntúo atracciones: emoción, miedo, mareo y si merece la cola.</p></div>
+      <div class="ser reveal"><span class="em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg></span><div class="day">LUNES</div><h3>Hotel de la semana</h3><p>Te enseño un hotel cada semana, de más económico a más exclusivo.</p></div>
+      <div class="ser reveal"><span class="em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div class="day">MARTES</div><h3>Consejo Magic</h3><p>Trucos y errores que evitar para que tu viaje sea perfecto.</p></div>
+      <div class="ser reveal"><span class="em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></span><div class="day">JUEVES</div><h3>¿Dónde comemos?</h3><p>Comida rápida, buffets y restaurantes con servicio en mesa.</p></div>
+      <div class="ser reveal"><span class="em"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c3-9 6-12 9-6s5 6 11-6M5 21v-6M10 21v-9M15 21v-4M20 21V9M2 21h20"/></svg></span><div class="day">VIERNES</div><h3>¿Me subo o no me subo?</h3><p>Puntúo atracciones: emoción, miedo, mareo y si merece la cola.</p></div>
     </div>
   </div>
 </section>
@@ -414,9 +414,9 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
     <h2>¿Hablamos de <i>tu viaje?</i></h2>
     <p class="lead" style="margin:0 auto">Escríbeme por donde te resulte más cómodo y te respondo yo personalmente.</p>
     <div class="clinks">
-      <a href="https://wa.me/34675884719?text=%C2%A1Hola%20Soraya!%20%E2%9C%A8" target="_blank" rel="noopener"><div class="ic">💬</div><b>WHATSAPP</b>+34 675 88 47 19</a>
-      <a href="https://www.instagram.com/magicbysoraya/" target="_blank" rel="noopener"><div class="ic">📸</div><b>INSTAGRAM</b>@magicbysoraya</a>
-      <a href="mailto:magicbysoraya@gmail.com"><div class="ic">✉️</div><b>CORREO</b>magicbysoraya@gmail.com</a>
+      <a href="https://wa.me/34675884719?text=%C2%A1Hola%20Soraya!%20%E2%9C%A8" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 32 32" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.9 10.2 5.2 16 5.2s10.6 4.7 10.6 10.4S21.8 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></div><b>WHATSAPP</b>+34 675 88 47 19</a>
+      <a href="https://www.instagram.com/magicbysoraya/" target="_blank" rel="noopener"><div class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></div><b>INSTAGRAM</b>@magicbysoraya</a>
+      <a href="mailto:magicbysoraya@gmail.com"><div class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg></div><b>CORREO</b>magicbysoraya@gmail.com</a>
     </div>
   </div>
 </section>
@@ -507,7 +507,7 @@ const GUIAS={paris:['Disneyland París','guias/guia-disneyland-paris-2027.pdf'],
 const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guiaForm(k){const [t]=GUIAS[k];
   openModal('Guía gratis · '+t,`<form class="gf" id="gf" novalidate>
-  <p class="in">Déjame tu nombre y tu email y te envío la guía de <b>${t}</b> al momento ✨</p>
+  <p class="in">Déjame tu nombre y tu email y te envío la guía de <b>${t}</b> al momento.</p>
   <label for="gn">Nombre</label><input type="text" id="gn" name="nombre" autocomplete="given-name" required maxlength="80">
   <label for="ge">Email</label><input type="email" id="ge" name="email" autocomplete="email" required maxlength="120">
   <label for="gw">WhatsApp <span class="opt">(opcional)</span></label><input type="tel" id="gw" name="whatsapp" autocomplete="tel" maxlength="30">
@@ -520,7 +520,7 @@ function guiaForm(k){const [t]=GUIAS[k];
   <button class="btn" type="submit">Enviarme la guía ✦</button></form>`);
   const fm=document.getElementById('gf');fm.dataset.k=k;setTimeout(()=>fm.nombre.focus(),50)}
 function guiaOk(k,nombre,email,enviada){const [t,pdf]=GUIAS[k];
-  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">🏰</div><h4>¡Gracias, ${escH(nombre)}!</h4>
+  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">✦</div><h4>¡Gracias, ${escH(nombre)}!</h4>
   <p>${enviada?`Te he enviado la guía de <b>${t}</b> a <b>${escH(email)}</b>. Si no la ves en unos minutos, mira en la carpeta de spam o promociones.`:`Aquí tienes tu guía de <b>${t}</b>.`}</p>
   <p>También puedes descargarla ahora mismo:</p><a class="btn" href="${pdf}" target="_blank" rel="noopener">Descargar la guía</a>
   <p style="margin-top:16px;font-size:14px">¿Quieres que te prepare un presupuesto? <a href="https://wa.me/34675884719" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">Escríbeme por WhatsApp</a></p></div></div>`}
@@ -553,7 +553,7 @@ function fechaVal(id){const d=document.getElementById(id+'d').value,m=document.g
   if(!d&&!m&&!a)return'';if(!d||!m||!a)return'mal';const f=new Date(+a,+m-1,+d);return f.getMonth()===+m-1?`${a}-${m}-${d}`:'mal'}
 function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   openModal('Presupuesto · '+t,`<form class="gf pf" id="pf" novalidate>
-  <p class="in">Cuéntame cómo imagináis vuestro viaje a <b>${t}</b> y te preparo un presupuesto a medida, sin compromiso ✨</p>
+  <p class="in">Cuéntame cómo imagináis vuestro viaje a <b>${t}</b> y te preparo un presupuesto a medida, sin compromiso.</p>
   <h5>Sobre ti</h5>
   <label for="pn">Nombre y apellidos <span class="req">*</span></label><input type="text" id="pn" autocomplete="name" maxlength="80">
   <div class="two row2"><div class="q"><label for="pe">Email <span class="req">*</span></label><input type="email" id="pe" autocomplete="email" maxlength="120" style="margin-bottom:0"></div>
@@ -634,7 +634,7 @@ document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='pf')r
   if(!ok){b.disabled=false;b.textContent='Enviar solicitud ✦';b.insertAdjacentElement('beforebegin',err);
     const txt=encodeURIComponent('¡Hola Soraya! Quería pedirte un presupuesto para '+DESTF[k][0]+':\n'+R.filter(x=>x[1]).map(x=>'• '+x[0]+': '+x[1]).join('\n'));
     err.innerHTML=`No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo, o <a href="https://wa.me/34675884719?text=${txt}" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">envíamelo por WhatsApp</a>.`;err.hidden=false;return}
-  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">🏰</div><h4>¡Gracias, ${escH(v('pn').split(' ')[0])}!</h4>
+  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">✦</div><h4>¡Gracias, ${escH(v('pn').split(' ')[0])}!</h4>
   <p>He recibido tu solicitud para <b>${DESTF[k][0]}</b>. Te preparo un presupuesto a medida y te escribo muy pronto.</p>
   <p>Te he enviado un email de confirmación a <b>${escH(v('pe'))}</b>. Si no lo ves, mira en spam o promociones.</p>
   <p style="margin-top:16px;font-size:14px">¿Te corre prisa? <a href="https://wa.me/34675884719" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">Escríbeme por WhatsApp</a></p></div></div>`});
