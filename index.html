@@ -171,6 +171,22 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 .box .pv{padding:22px;overflow:auto}
 .box .pv h4{font-family:Cg;font-size:20px;color:var(--b);margin:18px 0 6px}
 .box .pv p{font-size:14.5px;margin:0 0 10px}
+.box.sm{height:auto;max-height:92vh;width:min(520px,100%)}
+.gf{padding:20px 22px 24px;overflow:auto}
+.gf p.in{margin:0 0 16px;font-size:15px}
+.gf label{display:block;font-size:13.5px;font-weight:600;margin:0 0 5px;color:var(--b)}
+.gf input[type=text],.gf input[type=email],.gf input[type=tel],.gf select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid rgba(116,7,42,.25);border-radius:12px;background:#fff;margin-bottom:14px;color:inherit}
+.gf input:focus,.gf select:focus{outline:2px solid var(--g);border-color:transparent}
+.gf .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:400;color:inherit;line-height:1.45;margin:4px 0 14px}
+.gf .ck input{width:20px;height:20px;flex:0 0 auto;margin-top:1px;accent-color:var(--b)}
+.gf .ck a{color:var(--b)}
+.gf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gf .btn{width:100%;justify-content:center}
+.gf .err{color:#a0122e;font-size:13.5px;margin:-6px 0 12px}
+.gf .ok{text-align:center;padding:10px 0}
+.gf .ok .big{font-size:44px;line-height:1;margin-bottom:8px}
+.gf .ok h4{font-family:Cg;font-size:26px;color:var(--b);margin:0 0 8px}
+.gf .opt{font-weight:400;color:#8a7a70}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.spark{animation:none}html{scroll-behavior:auto}}
@@ -276,11 +292,11 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
   <div class="wrap">
     <p class="k">Guías gratuitas</p>
     <h2>Todo lo que necesitas saber <i>antes de reservar</i></h2>
-    <p class="lead">Cuándo ir, cuántos días, qué hotel elegir y los errores más comunes. Descárgalas gratis.</p>
+    <p class="lead">Cuándo ir, cuántos días, qué hotel elegir y los errores más comunes. Pídela gratis y te la envío a tu email.</p>
     <div class="grid guides">
-      <div class="gcard reveal"><img src="img/guia-disneyland-paris-2027.jpg" alt="Portada de la guía Disneyland París 2027" loading="lazy"><h3>Disneyland París 2027</h3><a class="btn small" href="guias/guia-disneyland-paris-2027.pdf" target="_blank" rel="noopener">Descargar gratis</a></div>
-      <div class="gcard reveal"><img src="img/guia-walt-disney-world-2027.jpg" alt="Portada de la guía Walt Disney World 2027" loading="lazy"><h3>Walt Disney World 2027</h3><a class="btn small" href="guias/guia-walt-disney-world-2027.pdf" target="_blank" rel="noopener">Descargar gratis</a></div>
-      <div class="gcard reveal"><img src="img/guia-disneyland-california-2027.jpg" alt="Portada de la guía Disneyland California 2027" loading="lazy"><h3>Disneyland California 2027</h3><a class="btn small" href="guias/guia-disneyland-california-2027.pdf" target="_blank" rel="noopener">Descargar gratis</a></div>
+      <div class="gcard reveal"><img src="img/guia-disneyland-paris-2027.jpg" alt="Portada de la guía Disneyland París 2027" loading="lazy"><h3>Disneyland París 2027</h3><a class="btn small" href="guias/guia-disneyland-paris-2027.pdf" target="_blank" rel="noopener" data-guia="paris">Descargar gratis</a></div>
+      <div class="gcard reveal"><img src="img/guia-walt-disney-world-2027.jpg" alt="Portada de la guía Walt Disney World 2027" loading="lazy"><h3>Walt Disney World 2027</h3><a class="btn small" href="guias/guia-walt-disney-world-2027.pdf" target="_blank" rel="noopener" data-guia="wdw">Descargar gratis</a></div>
+      <div class="gcard reveal"><img src="img/guia-disneyland-california-2027.jpg" alt="Portada de la guía Disneyland California 2027" loading="lazy"><h3>Disneyland California 2027</h3><a class="btn small" href="guias/guia-disneyland-california-2027.pdf" target="_blank" rel="noopener" data-guia="california">Descargar gratis</a></div>
     </div>
   </div>
 </section>
@@ -405,19 +421,56 @@ const FORMS={
 const LEGAL=`<div class="pv">
 <h4>Responsable</h4><p>Soraya García · Magic by Soraya · magicbysoraya@gmail.com</p>
 <h4>Qué datos recojo y para qué</h4><p>Los datos que envías en los cuestionarios (nombre, contacto, fechas y detalles del viaje) se usan únicamente para preparar tu presupuesto y comunicarme contigo sobre tu viaje. No se ceden a terceros salvo a los proveedores necesarios para gestionar la reserva que tú solicites.</p>
-<h4>Dónde se guardan</h4><p>Los cuestionarios funcionan con Google Forms, por lo que tus respuestas se almacenan en Google (consulta la política de privacidad de Google).</p>
+<h4>Guías gratuitas</h4><p>Si pides una guía, uso tu nombre y tu email (y, si los indicas, tu WhatsApp y cuándo te gustaría viajar) para enviártela y, con tu consentimiento, mandarte novedades y ofertas de viajes Disney. Puedes darte de baja en cualquier momento respondiendo a cualquiera de mis emails o escribiendo a magicbysoraya@gmail.com.</p>
+<h4>Dónde se guardan</h4><p>Los cuestionarios funcionan con Google Forms y las peticiones de guías se guardan en Google Sheets y se envían con Gmail, por lo que tus datos se almacenan en Google (consulta la política de privacidad de Google).</p>
 <h4>Tus derechos</h4><p>Puedes pedir acceder, corregir o borrar tus datos escribiendo a magicbysoraya@gmail.com.</p>
 <h4>Cookies</h4><p>Esta web no usa cookies propias ni de análisis. Los cuestionarios de Google y los enlaces a WhatsApp o Instagram pueden usar las suyas cuando los abres.</p>
 <h4>Aviso</h4><p>Magic by Soraya no está afiliada a The Walt Disney Company ni a Universal. Los nombres de parques, hoteles y atracciones pertenecen a sus respectivos propietarios y se mencionan solo a modo informativo.</p></div>`;
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),mtitle=document.getElementById('mtitle');
-function openModal(title,html){mtitle.textContent=title;mbody.innerHTML=html;modal.classList.add('on');document.body.style.overflow='hidden'}
+function openModal(title,html){modal.querySelector('.box').classList.toggle('sm',/^Guía/.test(title));mtitle.textContent=title;mbody.innerHTML=html;modal.classList.add('on');document.body.style.overflow='hidden'}
 function closeModal(){modal.classList.remove('on');mbody.innerHTML='';document.body.style.overflow=''}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-form]');
   if(f){const [t,u]=FORMS[f.dataset.form];openModal('Presupuesto · '+t,`<iframe src="${u}" title="Cuestionario ${t}" loading="lazy">Cargando…</iframe>`);return}
-  if(e.target.closest('[data-legal]')){openModal('Privacidad y aviso legal',LEGAL);return}
+  const g=e.target.closest('[data-guia]');
+  if(g&&GUIA_URL){e.preventDefault();guiaForm(g.dataset.guia);return}
+  if(e.target.closest('[data-legal]')){e.preventDefault();openModal('Privacidad y aviso legal',LEGAL);return}
   if(e.target.closest('[data-close]')||e.target===modal)closeModal();
 });
+/* Guías gratis: pide nombre y email, avisa a Google (Apps Script) y da la descarga */
+const GUIA_URL='https://script.google.com/macros/s/AKfycbye2p5ZthAV24glIPLrzi9OB5aUNZmRWmVmg7m8762geXz6Ve7N3aKieMI4WnVBRjSJ/exec';
+const GUIAS={paris:['Disneyland París','guias/guia-disneyland-paris-2027.pdf'],wdw:['Walt Disney World','guias/guia-walt-disney-world-2027.pdf'],california:['Disneyland California','guias/guia-disneyland-california-2027.pdf']};
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function guiaForm(k){const [t]=GUIAS[k];
+  openModal('Guía gratis · '+t,`<form class="gf" id="gf" novalidate>
+  <p class="in">Déjame tu nombre y tu email y te envío la guía de <b>${t}</b> al momento ✨</p>
+  <label for="gn">Nombre</label><input type="text" id="gn" name="nombre" autocomplete="given-name" required maxlength="80">
+  <label for="ge">Email</label><input type="email" id="ge" name="email" autocomplete="email" required maxlength="120">
+  <label for="gw">WhatsApp <span class="opt">(opcional)</span></label><input type="tel" id="gw" name="whatsapp" autocomplete="tel" maxlength="30">
+  <label for="gc">¿Cuándo os gustaría viajar? <span class="opt">(opcional)</span></label>
+  <select id="gc" name="cuando"><option value="">Elige una opción</option><option>En los próximos 3 meses</option><option>En 3 a 6 meses</option><option>En 6 a 12 meses</option><option>Dentro de más de un año</option><option>Aún no lo sé</option></select>
+  <div class="hp" aria-hidden="true"><label>No rellenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+  <label class="ck"><input type="checkbox" id="ga" required><span>Acepto recibir la guía y novedades de Magic by Soraya por email. Puedo darme de baja cuando quiera.</span></label>
+  <details style="font-size:12.5px;margin:-8px 0 16px;color:#6b5d55"><summary style="cursor:pointer;color:var(--b)">Información sobre privacidad</summary><p style="margin:8px 0 0">Responsable: Soraya García (Magic by Soraya). Uso tus datos solo para enviarte la guía y, si lo aceptas, novedades de viajes Disney. Se guardan en Google (Sheets y Gmail) y no se ceden a nadie. Puedes pedir acceder, corregir o borrar tus datos, o darte de baja, escribiendo a magicbysoraya@gmail.com.</p></details>
+  <p class="err" id="gerr" hidden></p>
+  <button class="btn" type="submit">Enviarme la guía ✦</button></form>`);
+  const fm=document.getElementById('gf');fm.dataset.k=k;setTimeout(()=>fm.nombre.focus(),50)}
+function guiaOk(k,nombre,email,enviada){const [t,pdf]=GUIAS[k];
+  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">🏰</div><h4>¡Gracias, ${escH(nombre)}!</h4>
+  <p>${enviada?`Te he enviado la guía de <b>${t}</b> a <b>${escH(email)}</b>. Si no la ves en unos minutos, mira en la carpeta de spam o promociones.`:`Aquí tienes tu guía de <b>${t}</b>.`}</p>
+  <p>También puedes descargarla ahora mismo:</p><a class="btn" href="${pdf}" target="_blank" rel="noopener">Descargar la guía</a>
+  <p style="margin-top:16px;font-size:14px">¿Quieres que te prepare un presupuesto? <a href="https://wa.me/34675884719" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">Escríbeme por WhatsApp</a></p></div></div>`}
+document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='gf')return;e.preventDefault();
+  const err=document.getElementById('gerr'),k=fm.dataset.k,nombre=fm.nombre.value.trim(),email=fm.email.value.trim();
+  const fail=m=>{err.textContent=m;err.hidden=false};
+  if(!nombre)return fail('Escribe tu nombre.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return fail('Revisa tu email, parece que no está bien escrito.');
+  if(!document.getElementById('ga').checked)return fail('Para enviarte la guía necesito que aceptes la casilla.');
+  err.hidden=true;const b=fm.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
+  let enviada=false;
+  try{const r=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'guia',guia:k,nombre,email,whatsapp:fm.whatsapp.value.trim(),cuando:fm.cuando.value,web:fm.web.value,acepto:true})});
+    const d=await r.json();enviada=!!(d&&d.ok&&!d.sinEmail)}catch(x){}
+  guiaOk(k,nombre,email,enviada)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
