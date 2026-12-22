@@ -200,6 +200,10 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 .pf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pf .two .q{margin-bottom:0}
 .pf .row2{margin-bottom:16px}
+.pf .f3{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;gap:8px}
+.pf select{width:100%;font:inherit;font-size:16px;padding:11px 30px 11px 12px;border:1px solid rgba(116,7,42,.25);border-radius:12px;color:inherit;box-sizing:border-box;-webkit-appearance:none;appearance:none;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2374072A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
+.pf .q.bad select{border-color:#a0122e}
 .pf .chips{display:flex;flex-wrap:wrap;gap:8px}
 .pf .chips label{position:relative;cursor:pointer}
 .pf .chips input{position:absolute;opacity:0;width:1px;height:1px}
@@ -537,6 +541,15 @@ function campo([l,t,o],i,req){const id='f'+i,st=req?' <span class="req">*</span>
   if(t==='radio'||t==='check')return`<div class="q" data-l="${escH(l)}" data-t="${t}"${req?' data-req="1"':''}><span class="ql">${escH(l)}${st}${t==='check'?' <span class="opt">(puedes elegir varias)</span>':''}</span>${chips(id,o,t==='check')}</div>`;
   if(t==='area')return`<div class="q" data-l="${escH(l)}" data-t="area"><label for="${id}">${escH(l)} <span class="opt">(opcional)</span></label><textarea id="${id}" maxlength="1500"></textarea></div>`;
   return''}
+const MESES_ES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fechaSel(id,l,req){const y=new Date().getFullYear(),o=(v,t)=>`<option value="${v}">${t}</option>`;
+  return`<div class="q fsel" id="q${id}"><span class="ql">${l}${req?' <span class="req">*</span>':''}</span><div class="f3">
+  <select id="${id}d" aria-label="${l}: día">${o('','Día')}${Array.from({length:31},(_,i)=>o(String(i+1).padStart(2,'0'),i+1)).join('')}</select>
+  <select id="${id}m" aria-label="${l}: mes">${o('','Mes')}${MESES_ES.map((m,i)=>o(String(i+1).padStart(2,'0'),m)).join('')}</select>
+  <select id="${id}a" aria-label="${l}: año">${o('','Año')}${[0,1,2,3].map(i=>o(y+i,y+i)).join('')}</select></div></div>`}
+/* Devuelve la fecha como aaaa-mm-dd, '' si está vacía o 'mal' si está a medias o no existe (31 de febrero…) */
+function fechaVal(id){const d=document.getElementById(id+'d').value,m=document.getElementById(id+'m').value,a=document.getElementById(id+'a').value;
+  if(!d&&!m&&!a)return'';if(!d||!m||!a)return'mal';const f=new Date(+a,+m-1,+d);return f.getMonth()===+m-1?`${a}-${m}-${d}`:'mal'}
 function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   openModal('Presupuesto · '+t,`<form class="gf pf" id="pf" novalidate>
   <p class="in">Cuéntame cómo imagináis vuestro viaje a <b>${t}</b> y te preparo un presupuesto a medida, sin compromiso ✨</p>
@@ -545,8 +558,8 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   <div class="two row2"><div class="q"><label for="pe">Email <span class="req">*</span></label><input type="email" id="pe" autocomplete="email" maxlength="120" style="margin-bottom:0"></div>
   <div class="q"><label for="pw">WhatsApp <span class="req">*</span></label><input type="tel" id="pw" autocomplete="tel" maxlength="30" style="margin-bottom:0"></div></div>
   <h5>Vuestro viaje</h5>
-  <div class="two row2"><div class="q" id="qida"><label for="pi">Fecha de ida <span class="req">*</span></label><input type="date" id="pi"></div>
-  <div class="q"><label for="pv">Fecha de vuelta</label><input type="date" id="pv"></div></div>
+  ${fechaSel('pi','Fecha de ida',true)}
+  ${fechaSel('pv','Fecha de vuelta',false)}
   <p class="hint" style="margin:-8px 0 14px">Si aún no las tienes claras, pon unas aproximadas.</p>
   ${campo(['¿Tus fechas son flexibles?','radio',['Sí','Un poco','No']],i++)}
   <div class="two row2"><div class="q" id="qad"><label for="pa">Adultos <span class="req">*</span></label><input type="number" id="pa" min="1" max="20" value="2" inputmode="numeric"></div>
@@ -573,7 +586,7 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   setTimeout(()=>document.getElementById('pn').focus(),50)}
 function presuDatos(fm){const R=[],v=id=>document.getElementById(id).value.trim();
   const fecha=x=>x?x.split('-').reverse().join('/'):'';
-  R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')],['Fecha de ida',v('pi')],['Fecha de vuelta',v('pv')]);
+  R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')],['Fecha de ida',fechaVal('pi')],['Fecha de vuelta',fechaVal('pv')]);
   const kids=+v('pk')||0,ed=v('pg');
   const val=q=>{const t=q.dataset.t;if(t==='area')return q.querySelector('textarea').value.trim();
     return[...q.querySelectorAll('.chips input:checked')].map(x=>x.value).join(', ')};
@@ -590,8 +603,12 @@ document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='pf')r
   if(!v('pn'))return fail('Escribe tu nombre.',document.getElementById('pn'));
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('pe')))return fail('Revisa tu email, parece que no está bien escrito.',document.getElementById('pe').closest('.q'));
   if(v('pw').replace(/\D/g,'').length<9)return fail('Escribe tu número de WhatsApp para poder enviarte el presupuesto.',document.getElementById('pw').closest('.q'));
-  if(!v('pi'))return fail('Indica una fecha de ida aproximada.',document.getElementById('qida'));
-  if(v('pv')&&v('pv')<v('pi'))return fail('La fecha de vuelta es anterior a la de ida.',document.getElementById('pv').closest('.q'));
+  const fi=fechaVal('pi'),fv=fechaVal('pv'),hoy=new Date().toISOString().slice(0,10);
+  if(!fi)return fail('Indica una fecha de ida aproximada.',document.getElementById('qpi'));
+  if(fi==='mal')return fail('Revisa la fecha de ida: falta el día, el mes o el año, o esa fecha no existe.',document.getElementById('qpi'));
+  if(fi<hoy)return fail('La fecha de ida ya ha pasado.',document.getElementById('qpi'));
+  if(fv==='mal')return fail('Revisa la fecha de vuelta: falta el día, el mes o el año, o esa fecha no existe.',document.getElementById('qpv'));
+  if(fv&&fv<fi)return fail('La fecha de vuelta es anterior a la de ida.',document.getElementById('qpv'));
   if(!(+v('pa')>=1))return fail('Indica cuántos adultos viajáis.',document.getElementById('qad'));
   if(!document.getElementById('pacc').checked)return fail('Para enviarte el presupuesto necesito que aceptes la casilla de privacidad.',document.getElementById('pacc').closest('label'));
   err.hidden=true;const b=fm.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
