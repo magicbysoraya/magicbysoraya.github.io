@@ -200,6 +200,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 .pf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pf .two .q{margin-bottom:0}
 .pf .row2{margin-bottom:16px}
+.pf .f2{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
 .pf .f3{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;gap:8px}
 .pf select{width:100%;font:inherit;font-size:16px;padding:11px 30px 11px 12px;border:1px solid rgba(116,7,42,.25);border-radius:12px;color:inherit;box-sizing:border-box;-webkit-appearance:none;appearance:none;
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2374072A' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center}
@@ -558,10 +559,16 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   <div class="two row2"><div class="q"><label for="pe">Email <span class="req">*</span></label><input type="email" id="pe" autocomplete="email" maxlength="120" style="margin-bottom:0"></div>
   <div class="q"><label for="pw">WhatsApp <span class="req">*</span></label><input type="tel" id="pw" autocomplete="tel" maxlength="30" style="margin-bottom:0"></div></div>
   <h5>Vuestro viaje</h5>
+  <div class="q" id="qcuando"><span class="ql">¿Cuándo os gustaría viajar? <span class="req">*</span></span>${chips('fq',['Tengo fechas concretas','Solo sé el mes','Aún no lo sé'])}</div>
+  <div id="bfechas" hidden>
   ${fechaSel('pi','Fecha de ida',true)}
   ${fechaSel('pv','Fecha de vuelta',false)}
-  <p class="hint" style="margin:-8px 0 14px">Si aún no las tienes claras, pon unas aproximadas.</p>
-  ${campo(['¿Tus fechas son flexibles?','radio',['Sí','Un poco','No']],i++)}
+  ${campo(['¿Tus fechas son flexibles?','radio',['Sí','Un poco','No']],i++)}</div>
+  <div id="bmes" hidden>
+  <div class="q fsel" id="qmes"><span class="ql">Mes y año <span class="req">*</span></span><div class="f2">
+  <select id="pmm" aria-label="Mes"><option value="">Mes</option>${MESES_ES.map((m,j)=>`<option value="${j}">${m}</option>`).join('')}</select>
+  <select id="pma" aria-label="Año"><option value="">Año</option>${[0,1,2,3].map(j=>`<option>${new Date().getFullYear()+j}</option>`).join('')}</select></div></div>
+  ${campo(['Duración aproximada','radio',['Fin de semana','4–5 noches','6–8 noches','9–14 noches','Aún no lo sé']],i++)}</div>
   <div class="two row2"><div class="q" id="qad"><label for="pa">Adultos <span class="req">*</span></label><input type="number" id="pa" min="1" max="20" value="2" inputmode="numeric"></div>
   <div class="q"><label for="pk">Niños</label><input type="number" id="pk" min="0" max="12" value="0" inputmode="numeric"></div></div>
   <div class="q" id="qedades" hidden><label for="pg">Edades de los niños durante el viaje</label><input type="text" id="pg" maxlength="60" placeholder="Por ejemplo: 4 y 8 años"></div>
@@ -579,6 +586,7 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   const fm=document.getElementById('pf');fm.dataset.k=k;
   fm.addEventListener('input',e=>{if(e.target.id==='pk')document.getElementById('qedades').hidden=!(+e.target.value>0);
     if(e.target.name==='fv')document.getElementById('qciu').hidden=e.target.value!=='Necesito vuelos';
+    if(e.target.name==='fq'){document.getElementById('bfechas').hidden=e.target.value!=='Tengo fechas concretas';document.getElementById('bmes').hidden=e.target.value!=='Solo sé el mes'}
     const q=e.target.closest('.q');if(q)q.classList.remove('bad');e.target.classList.remove('bad')});
   fm.addEventListener('change',e=>{if(e.target.type==='checkbox'&&/^Ninguno|^Solo Disney/.test(e.target.value)&&e.target.checked)
     fm.querySelectorAll(`input[name="${e.target.name}"]`).forEach(x=>{if(x!==e.target)x.checked=false});
@@ -586,14 +594,18 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   setTimeout(()=>document.getElementById('pn').focus(),50)}
 function presuDatos(fm){const R=[],v=id=>document.getElementById(id).value.trim();
   const fecha=x=>x?x.split('-').reverse().join('/'):'';
-  R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')],['Fecha de ida',fechaVal('pi')],['Fecha de vuelta',fechaVal('pv')]);
+  R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')]);
+  const modo=(fm.querySelector('input[name="fq"]:checked')||{}).value||'';
+  if(modo==='Tengo fechas concretas')R.push(['Fecha de ida',fechaVal('pi')],['Fecha de vuelta',fechaVal('pv')]);
+  else if(modo==='Solo sé el mes'){const m=MESES_ES[+v('pmm')];R.push(['¿Cuándo os gustaría viajar?',m[0].toUpperCase()+m.slice(1)+' de '+v('pma')])}
+  else R.push(['¿Cuándo os gustaría viajar?','Aún no lo sé']);
   const kids=+v('pk')||0,ed=v('pg');
+  R.push(['Adultos',v('pa')],['Niños',kids?kids+(ed?' (edades: '+ed+(/a[nñ]o/i.test(ed)?'':' años')+')':''):'0']);
   const val=q=>{const t=q.dataset.t;if(t==='area')return q.querySelector('textarea').value.trim();
     return[...q.querySelectorAll('.chips input:checked')].map(x=>x.value).join(', ')};
-  fm.querySelectorAll('.q[data-l]').forEach(q=>{const l=q.dataset.l;let a=val(q);
+  fm.querySelectorAll('.q[data-l]').forEach(q=>{if(q.closest('[hidden]'))return;const l=q.dataset.l;let a=val(q);
     if(l==='Vuelos'&&a==='Necesito vuelos')a=v('pc')?'Necesito vuelos desde '+v('pc'):'Necesito vuelos';
-    R.push([l,a]);
-    if(l==='¿Tus fechas son flexibles?')R.push(['Adultos',v('pa')],['Niños',kids?kids+(ed?' (edades: '+ed+(/a[nñ]o/i.test(ed)?'':' años')+')':''):'0'])});
+    R.push([l,a])});
   return{R,fecha}}
 document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='pf')return;e.preventDefault();
   const err=document.getElementById('perr'),k=fm.dataset.k,v=id=>document.getElementById(id).value.trim();
@@ -603,10 +615,14 @@ document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='pf')r
   if(!v('pn'))return fail('Escribe tu nombre.',document.getElementById('pn'));
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('pe')))return fail('Revisa tu email, parece que no está bien escrito.',document.getElementById('pe').closest('.q'));
   if(v('pw').replace(/\D/g,'').length<9)return fail('Escribe tu número de WhatsApp para poder enviarte el presupuesto.',document.getElementById('pw').closest('.q'));
-  const fi=fechaVal('pi'),fv=fechaVal('pv'),hoy=new Date().toISOString().slice(0,10);
+  const modo=(fm.querySelector('input[name="fq"]:checked')||{}).value||'',hoy=new Date().toISOString().slice(0,10);
+  if(!modo)return fail('Cuéntame cuándo os gustaría viajar.',document.getElementById('qcuando'));
+  if(modo==='Solo sé el mes'){if(v('pmm')===''||!v('pma'))return fail('Elige el mes y el año en que os gustaría viajar.',document.getElementById('qmes'));
+    const n=new Date();if(+v('pma')===n.getFullYear()&&+v('pmm')<n.getMonth())return fail('Ese mes ya ha pasado.',document.getElementById('qmes'))}
+  const fi=modo==='Tengo fechas concretas'?fechaVal('pi'):'x',fv=modo==='Tengo fechas concretas'?fechaVal('pv'):'';
   if(!fi)return fail('Indica una fecha de ida aproximada.',document.getElementById('qpi'));
   if(fi==='mal')return fail('Revisa la fecha de ida: falta el día, el mes o el año, o esa fecha no existe.',document.getElementById('qpi'));
-  if(fi<hoy)return fail('La fecha de ida ya ha pasado.',document.getElementById('qpi'));
+  if(fi!=='x'&&fi<hoy)return fail('La fecha de ida ya ha pasado.',document.getElementById('qpi'));
   if(fv==='mal')return fail('Revisa la fecha de vuelta: falta el día, el mes o el año, o esa fecha no existe.',document.getElementById('qpv'));
   if(fv&&fv<fi)return fail('La fecha de vuelta es anterior a la de ida.',document.getElementById('qpv'));
   if(!(+v('pa')>=1))return fail('Indica cuántos adultos viajáis.',document.getElementById('qad'));
