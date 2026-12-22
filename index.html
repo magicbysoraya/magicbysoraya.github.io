@@ -116,7 +116,7 @@ nav a:not(.btn):hover{color:var(--g)}
 .about li{padding-left:28px;position:relative;margin-bottom:10px}
 .about li::before{content:"✦";position:absolute;left:0;color:var(--g)}
 .about .pic.photo{background:none}
-.about .pic.photo img{border-radius:200px 200px 18px 18px;border:6px solid #fff;box-shadow:0 0 0 1px var(--g),0 18px 40px rgba(116,7,42,.18);object-fit:cover;aspect-ratio:2/3;max-height:520px}
+.about .pic.photo img{width:100%;max-width:470px;height:auto;max-height:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 80%,transparent);mask-composite:intersect}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .gal figure{margin:0;flex:0 0 auto;scroll-snap-align:center}
 .gal img{height:340px;width:auto;border-radius:14px;display:block;box-shadow:0 8px 22px rgba(0,0,0,.12)}
@@ -333,7 +333,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 
 <section id="sobre-mi" class="alt">
   <div class="wrap about">
-    <div class="pic photo reveal"><img src="img/soraya-foto.jpg" alt="Soraya frente al castillo de Cenicienta" loading="lazy" width="900" height="1350"></div>
+    <div class="pic photo reveal"><img src="img/soraya-minnie.jpg" alt="Soraya con Minnie en Disneyland" loading="lazy" width="900" height="1031"></div>
     <div class="reveal">
       <p class="k">Sobre mí</p>
       <h2>¡Hola! <i>Soy Soraya</i></h2>
