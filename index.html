@@ -187,6 +187,31 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 .gf .ok .big{font-size:44px;line-height:1;margin-bottom:8px}
 .gf .ok h4{font-family:Cg;font-size:26px;color:var(--b);margin:0 0 8px}
 .gf .opt{font-weight:400;color:#8a7a70}
+.box.md{height:auto;max-height:94vh;width:min(640px,100%)}
+.gf details{background:none;border-radius:0;padding:0}
+.gf summary{font-family:inherit;font-weight:600;font-size:12.5px;padding:0;text-decoration:underline}
+.gf summary::after,.gf summary::before{display:none}
+.pf h5{font-family:Cg;font-size:21px;color:var(--b);margin:22px 0 12px;padding-top:16px;border-top:1px solid rgba(193,154,91,.35)}
+.pf h5:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.pf .q{margin-bottom:16px}
+.pf .q>label,.pf .q>.ql{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--b)}
+.pf .q input[type=date],.pf .q input[type=number],.pf textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid rgba(116,7,42,.25);border-radius:12px;background:#fff;color:inherit;box-sizing:border-box}
+.pf textarea{min-height:90px;resize:vertical}
+.pf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf .two .q{margin-bottom:0}
+.pf .row2{margin-bottom:16px}
+.pf .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pf .chips label{position:relative;cursor:pointer}
+.pf .chips input{position:absolute;opacity:0;width:1px;height:1px}
+.pf .chips span{display:inline-block;padding:9px 14px;border:1px solid rgba(116,7,42,.28);border-radius:22px;background:#fff;font-size:14px;line-height:1.2;transition:background .15s,color .15s}
+.pf .chips input:checked+span{background:var(--b);border-color:var(--b);color:var(--c)}
+.pf .chips input:focus-visible+span{outline:2px solid var(--g);outline-offset:2px}
+.pf .q.bad>label,.pf .q.bad>.ql{color:#a0122e}
+.pf input.bad,.pf .q.bad input,.pf .q.bad .chips span{border-color:#a0122e}
+.pf .sub{margin-top:8px}
+.pf .hint{font-size:12.5px;color:#8a7a70;margin-top:5px}
+.pf .req{color:#a0122e}
+@media (max-width:520px){.pf .two{grid-template-columns:1fr;gap:16px}.pf .two .q{margin-bottom:0}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.spark{animation:none}html{scroll-behavior:auto}}
@@ -269,7 +294,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
       <div class="dcard reveal"><div class="top t2"><span>🌴</span><img src="img/destinos/walt-disney-world.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Walt Disney World</h3><p>Orlando, Florida: 4 parques, 2 parques acuáticos y el viaje Disney más completo.</p><button class="btn small" data-form="wdw">Presupuesto ✦</button></div></div>
       <div class="dcard reveal"><div class="top t3"><span>🌍</span><img src="img/destinos/universal-orlando.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Universal Orlando</h3><p>Emoción, montañas rusas y mundos de película. Combínalo con Disney en el mismo viaje.</p><button class="btn small" data-form="universal">Presupuesto ✦</button></div></div>
       <div class="dcard reveal"><div class="top t4"><span>🚢</span><img src="img/destinos/crucero-disney.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Crucero Disney</h3><p>Entretenimiento, personajes y destinos increíbles sin tener que hacer y deshacer maletas.</p><button class="btn small" data-form="crucero">Presupuesto ✦</button></div></div>
-      <div class="dcard reveal"><div class="top t5"><span>🌞</span><img src="img/destinos/disneyland-california.jpg" style="object-position:82% center" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland California</h3><p>El primer parque Disney del mundo. Ideal dentro de una ruta por California.</p><a class="btn small" target="_blank" rel="noopener" href="https://wa.me/34675884719?text=%C2%A1Hola%20Soraya!%20Me%20gustar%C3%ADa%20un%20presupuesto%20para%20Disneyland%20California%20%F0%9F%8C%9E">Por WhatsApp</a></div></div>
+      <div class="dcard reveal"><div class="top t5"><span>🌞</span><img src="img/destinos/disneyland-california.jpg" style="object-position:82% center" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland California</h3><p>El primer parque Disney del mundo. Ideal dentro de una ruta por California.</p><button class="btn small" data-form="california">Presupuesto ✦</button></div></div>
     </div>
   </div>
 </section>
@@ -412,26 +437,60 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 </div>
 
 <script>
-const FORMS={
-  paris:['Disneyland París','https://docs.google.com/forms/d/e/1FAIpQLSfQRIiVMEDhJounYaJaitR4ZFB6JGjs7FLY6UnVX6SjmJy0mQ/viewform?embedded=true'],
-  wdw:['Walt Disney World','https://docs.google.com/forms/d/e/1FAIpQLSeDmH6lhgnGwCzF4YR9iDAAFMTeHUg11QhWheTpmcpzdDD6Ng/viewform?embedded=true'],
-  universal:['Universal Orlando','https://docs.google.com/forms/d/e/1FAIpQLSdnIcM-GPrqjB-2sQBAmZcsWkfyoB3gQwMl5mTF_Ra9VeC0Dw/viewform?embedded=true'],
-  crucero:['Crucero Disney','https://docs.google.com/forms/d/e/1FAIpQLSf1WZKx9qjp42zr3Eg2-MocYdyWxGGrjZJ91He0z_KxhYgPNg/viewform?embedded=true']
+/* Formularios de presupuesto: las preguntas se definen aquí. Las respuestas van a Google (Apps Script)
+   y aparecen en Solicitudes de la app. Los textos de las preguntas son los encabezados de la hoja. */
+const ACONS='Aconséjame';
+const EXTRAS_T='Extras que os interesan';
+const DESTF={
+  paris:['Disneyland París',[
+    ['Días de parque','radio',['1','2','3','4 o más']],
+    ['Alojamiento','radio',['Hotel Disney','Hotel asociado o externo','Aún no lo sé']],
+    ['Tipo de hotel','radio',['Económico','Medio','Superior','Lujo',ACONS]],
+    ['Comidas','radio',['Solo alojamiento','Desayuno','Media pensión','Pensión completa',ACONS]],
+    [EXTRAS_T,'check',['Traslados al aeropuerto','Premier Access (menos colas)','Comida con personajes','Visitar París','Ninguno']]]],
+  wdw:['Walt Disney World',[
+    ['Días de parque','radio',['3','4','5','6 o más',ACONS]],
+    ['Hotel','radio',['Disney económico','Disney moderado','Disney de lujo','Fuera de Disney',ACONS]],
+    ['Plan de comidas Disney','radio',['Sí','No',ACONS]],
+    ['¿Combinarlo con…?','check',['Universal','Crucero Disney','Playa (Miami, Clearwater…)','Solo Disney']],
+    [EXTRAS_T,'check',['Lightning Lane (menos colas)','Parques acuáticos','Fiesta de Halloween o Navidad','Comida con personajes','Ninguno']]]],
+  universal:['Universal Orlando',[
+    ['Días de parque','radio',['2','3','4 o más']],
+    ['Parques que queréis visitar','check',['Universal Studios','Islands of Adventure','Epic Universe','Volcano Bay (acuático)']],
+    ['Hotel','radio',['Hotel Universal',ACONS]],
+    ['Express Pass (menos colas)','radio',['Sí','No',ACONS]],
+    ['¿Combinarlo con Disney?','radio',['Sí','No','No lo sé']]]],
+  crucero:['Crucero Disney',[
+    ['Zona','radio',['Bahamas y Caribe','Mediterráneo y Europa','Alaska','Me da igual, aconséjame']],
+    ['Noches de crucero','radio',['3–4 noches','5–7 noches','8 o más noches']],
+    ['Camarote','radio',['Interior','Vista al mar','Balcón','Suite',ACONS]],
+    ['¿Noches de hotel antes o después?','radio',['Sí','No','No lo sé']],
+    ['¿Combinarlo con parques?','radio',['Walt Disney World','Disneyland París','No']]]],
+  california:['Disneyland California',[
+    ['Días de parque','radio',['1','2','3 o más']],
+    ['Parques','radio',['Disneyland Park','Disney California Adventure','Los dos (Park Hopper)',ACONS]],
+    ['Hotel','radio',['Hotel Disney','Hotel cercano a los parques',ACONS]],
+    [EXTRAS_T,'check',['Lightning Lane (menos colas)','Universal Studios Hollywood','Comida con personajes','Ninguno']]]]
 };
+const FIN=[
+  ['Presupuesto aproximado para todo el viaje','radio',['Hasta 3.000 €','3.000–5.000 €','5.000–8.000 €','Más de 8.000 €','Prefiero no decirlo']],
+  ['¿Celebráis algo especial?','radio',['Cumpleaños','Luna de miel','Aniversario','Primera vez en Disney','Nada en especial']],
+  ['¿Algo más que deba saber?','area'],
+  ['¿Cómo me has conocido?','radio',['Instagram','Recomendación','Google','Otro']]];
 const LEGAL=`<div class="pv">
 <h4>Responsable</h4><p>Soraya García · Magic by Soraya · magicbysoraya@gmail.com</p>
 <h4>Qué datos recojo y para qué</h4><p>Los datos que envías en los cuestionarios (nombre, contacto, fechas y detalles del viaje) se usan únicamente para preparar tu presupuesto y comunicarme contigo sobre tu viaje. No se ceden a terceros salvo a los proveedores necesarios para gestionar la reserva que tú solicites.</p>
 <h4>Guías gratuitas</h4><p>Si pides una guía, uso tu nombre y tu email (y, si los indicas, tu WhatsApp y cuándo te gustaría viajar) para enviártela y, con tu consentimiento, mandarte novedades y ofertas de viajes Disney. Puedes darte de baja en cualquier momento respondiendo a cualquiera de mis emails o escribiendo a magicbysoraya@gmail.com.</p>
-<h4>Dónde se guardan</h4><p>Los cuestionarios funcionan con Google Forms y las peticiones de guías se guardan en Google Sheets y se envían con Gmail, por lo que tus datos se almacenan en Google (consulta la política de privacidad de Google).</p>
+<h4>Dónde se guardan</h4><p>Los cuestionarios de presupuesto y las peticiones de guías se guardan en Google Sheets y los emails se envían con Gmail, por lo que tus datos se almacenan en Google (consulta la política de privacidad de Google).</p>
 <h4>Tus derechos</h4><p>Puedes pedir acceder, corregir o borrar tus datos escribiendo a magicbysoraya@gmail.com.</p>
-<h4>Cookies</h4><p>Esta web no usa cookies propias ni de análisis. Los cuestionarios de Google y los enlaces a WhatsApp o Instagram pueden usar las suyas cuando los abres.</p>
+<h4>Cookies</h4><p>Esta web no usa cookies propias ni de análisis. Los enlaces a WhatsApp o Instagram pueden usar las suyas cuando los abres.</p>
 <h4>Aviso</h4><p>Magic by Soraya no está afiliada a The Walt Disney Company ni a Universal. Los nombres de parques, hoteles y atracciones pertenecen a sus respectivos propietarios y se mencionan solo a modo informativo.</p></div>`;
 const modal=document.getElementById('modal'),mbody=document.getElementById('mbody'),mtitle=document.getElementById('mtitle');
-function openModal(title,html){modal.querySelector('.box').classList.toggle('sm',/^Guía/.test(title));mtitle.textContent=title;mbody.innerHTML=html;modal.classList.add('on');document.body.style.overflow='hidden'}
+function openModal(title,html){const bx=modal.querySelector('.box');bx.classList.toggle('sm',/^Guía/.test(title));bx.classList.toggle('md',/^Presupuesto/.test(title));mtitle.textContent=title;mbody.innerHTML=html;modal.classList.add('on');document.body.style.overflow='hidden'}
 function closeModal(){modal.classList.remove('on');mbody.innerHTML='';document.body.style.overflow=''}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-form]');
-  if(f){const [t,u]=FORMS[f.dataset.form];openModal('Presupuesto · '+t,`<iframe src="${u}" title="Cuestionario ${t}" loading="lazy">Cargando…</iframe>`);return}
+  if(f){presuForm(f.dataset.form);return}
   const g=e.target.closest('[data-guia]');
   if(g&&GUIA_URL){e.preventDefault();guiaForm(g.dataset.guia);return}
   if(e.target.closest('[data-legal]')){e.preventDefault();openModal('Privacidad y aviso legal',LEGAL);return}
@@ -471,6 +530,81 @@ document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='gf')r
   try{const r=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'guia',guia:k,nombre,email,whatsapp:fm.whatsapp.value.trim(),cuando:fm.cuando.value,web:fm.web.value,acepto:true})});
     const d=await r.json();enviada=!!(d&&d.ok&&!d.sinEmail)}catch(x){}
   guiaOk(k,nombre,email,enviada)});
+/* ---- Formularios de presupuesto ---- */
+const dv=(n,a)=>`<div ${a||''}>${n}</div>`;
+function chips(name,opts,multi){return`<div class="chips">${opts.map(o=>`<label><input type="${multi?'checkbox':'radio'}" name="${name}" value="${escH(o)}"><span>${escH(o)}</span></label>`).join('')}</div>`}
+function campo([l,t,o],i,req){const id='f'+i,st=req?' <span class="req">*</span>':'';
+  if(t==='radio'||t==='check')return`<div class="q" data-l="${escH(l)}" data-t="${t}"${req?' data-req="1"':''}><span class="ql">${escH(l)}${st}${t==='check'?' <span class="opt">(puedes elegir varias)</span>':''}</span>${chips(id,o,t==='check')}</div>`;
+  if(t==='area')return`<div class="q" data-l="${escH(l)}" data-t="area"><label for="${id}">${escH(l)} <span class="opt">(opcional)</span></label><textarea id="${id}" maxlength="1500"></textarea></div>`;
+  return''}
+function presuForm(k){const [t,extra]=DESTF[k];let i=0;
+  openModal('Presupuesto · '+t,`<form class="gf pf" id="pf" novalidate>
+  <p class="in">Cuéntame cómo imagináis vuestro viaje a <b>${t}</b> y te preparo un presupuesto a medida, sin compromiso ✨</p>
+  <h5>Sobre ti</h5>
+  <label for="pn">Nombre y apellidos <span class="req">*</span></label><input type="text" id="pn" autocomplete="name" maxlength="80">
+  <div class="two row2"><div class="q"><label for="pe">Email <span class="req">*</span></label><input type="email" id="pe" autocomplete="email" maxlength="120" style="margin-bottom:0"></div>
+  <div class="q"><label for="pw">WhatsApp <span class="req">*</span></label><input type="tel" id="pw" autocomplete="tel" maxlength="30" style="margin-bottom:0"></div></div>
+  <h5>Vuestro viaje</h5>
+  <div class="two row2"><div class="q" id="qida"><label for="pi">Fecha de ida <span class="req">*</span></label><input type="date" id="pi"></div>
+  <div class="q"><label for="pv">Fecha de vuelta</label><input type="date" id="pv"></div></div>
+  <p class="hint" style="margin:-8px 0 14px">Si aún no las tienes claras, pon unas aproximadas.</p>
+  ${campo(['¿Tus fechas son flexibles?','radio',['Sí','Un poco','No']],i++)}
+  <div class="two row2"><div class="q" id="qad"><label for="pa">Adultos <span class="req">*</span></label><input type="number" id="pa" min="1" max="20" value="2" inputmode="numeric"></div>
+  <div class="q"><label for="pk">Niños</label><input type="number" id="pk" min="0" max="12" value="0" inputmode="numeric"></div></div>
+  <div class="q" id="qedades" hidden><label for="pg">Edades de los niños durante el viaje</label><input type="text" id="pg" maxlength="60" placeholder="Por ejemplo: 4 y 8 años"></div>
+  <div class="q" data-l="Vuelos" data-t="radio" id="qvue"><span class="ql">Vuelos</span>${chips('fv',['Necesito vuelos','Ya tengo vuelos','No necesito'])}
+    <div class="sub" id="qciu" hidden><input type="text" id="pc" maxlength="60" placeholder="¿Desde qué ciudad?"></div></div>
+  <h5>${t}</h5>
+  ${extra.map(f=>campo(f,i++)).join('')}
+  <h5>Para afinar tu presupuesto</h5>
+  ${FIN.map(f=>campo(f,i++)).join('')}
+  <div class="hp" aria-hidden="true"><label>No rellenar<input type="text" id="pweb" tabindex="-1" autocomplete="off"></label></div>
+  <label class="ck"><input type="checkbox" id="pacc"><span>Acepto que Magic by Soraya use mis datos para preparar mi presupuesto y hablar conmigo sobre mi viaje. <span class="req">*</span></span></label>
+  <details style="font-size:12.5px;margin:-8px 0 16px;color:#6b5d55"><summary style="cursor:pointer;color:var(--b)">Información sobre privacidad</summary><p style="margin:8px 0 0">Responsable: Soraya García (Magic by Soraya). Tus datos se usan solo para preparar tu presupuesto y comunicarme contigo sobre tu viaje, y únicamente se comparten con los proveedores necesarios si decides reservar. Se guardan en Google (Sheets y Gmail). Puedes pedir acceder, corregir o borrar tus datos escribiendo a magicbysoraya@gmail.com.</p></details>
+  <p class="err" id="perr" hidden></p>
+  <button class="btn" type="submit">Enviar solicitud ✦</button></form>`);
+  const fm=document.getElementById('pf');fm.dataset.k=k;
+  fm.addEventListener('input',e=>{if(e.target.id==='pk')document.getElementById('qedades').hidden=!(+e.target.value>0);
+    if(e.target.name==='fv')document.getElementById('qciu').hidden=e.target.value!=='Necesito vuelos';
+    const q=e.target.closest('.q');if(q)q.classList.remove('bad');e.target.classList.remove('bad')});
+  fm.addEventListener('change',e=>{if(e.target.type==='checkbox'&&/^Ninguno|^Solo Disney/.test(e.target.value)&&e.target.checked)
+    fm.querySelectorAll(`input[name="${e.target.name}"]`).forEach(x=>{if(x!==e.target)x.checked=false});
+    else if(e.target.type==='checkbox'&&e.target.name){const n=fm.querySelector(`input[name="${e.target.name}"][value^="Ninguno"],input[name="${e.target.name}"][value^="Solo Disney"]`);if(n&&n!==e.target)n.checked=false}});
+  setTimeout(()=>document.getElementById('pn').focus(),50)}
+function presuDatos(fm){const R=[],v=id=>document.getElementById(id).value.trim();
+  const fecha=x=>x?x.split('-').reverse().join('/'):'';
+  R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')],['Fecha de ida',v('pi')],['Fecha de vuelta',v('pv')]);
+  const kids=+v('pk')||0,ed=v('pg');
+  const val=q=>{const t=q.dataset.t;if(t==='area')return q.querySelector('textarea').value.trim();
+    return[...q.querySelectorAll('.chips input:checked')].map(x=>x.value).join(', ')};
+  fm.querySelectorAll('.q[data-l]').forEach(q=>{const l=q.dataset.l;let a=val(q);
+    if(l==='Vuelos'&&a==='Necesito vuelos')a=v('pc')?'Necesito vuelos desde '+v('pc'):'Necesito vuelos';
+    R.push([l,a]);
+    if(l==='¿Tus fechas son flexibles?')R.push(['Adultos',v('pa')],['Niños',kids?kids+(ed?' (edades: '+ed+(/a[nñ]o/i.test(ed)?'':' años')+')':''):'0'])});
+  return{R,fecha}}
+document.addEventListener('submit',async e=>{const fm=e.target;if(fm.id!=='pf')return;e.preventDefault();
+  const err=document.getElementById('perr'),k=fm.dataset.k,v=id=>document.getElementById(id).value.trim();
+  fm.querySelectorAll('.bad').forEach(q=>q.classList.remove('bad'));
+  const fail=(m,el)=>{err.textContent=m;err.hidden=false;const box=el.closest('.q')||el;box.classList.add('bad');
+    (box.classList.contains('q')?box.appendChild(err):box.insertAdjacentElement('afterend',err));box.scrollIntoView({behavior:'smooth',block:'center'})};
+  if(!v('pn'))return fail('Escribe tu nombre.',document.getElementById('pn'));
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v('pe')))return fail('Revisa tu email, parece que no está bien escrito.',document.getElementById('pe').closest('.q'));
+  if(v('pw').replace(/\D/g,'').length<9)return fail('Escribe tu número de WhatsApp para poder enviarte el presupuesto.',document.getElementById('pw').closest('.q'));
+  if(!v('pi'))return fail('Indica una fecha de ida aproximada.',document.getElementById('qida'));
+  if(v('pv')&&v('pv')<v('pi'))return fail('La fecha de vuelta es anterior a la de ida.',document.getElementById('pv').closest('.q'));
+  if(!(+v('pa')>=1))return fail('Indica cuántos adultos viajáis.',document.getElementById('qad'));
+  if(!document.getElementById('pacc').checked)return fail('Para enviarte el presupuesto necesito que aceptes la casilla de privacidad.',document.getElementById('pacc').closest('label'));
+  err.hidden=true;const b=fm.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
+  const {R}=presuDatos(fm);let ok=false;
+  try{const r=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'presupuesto',destino:k,nombre:v('pn'),email:v('pe'),respuestas:R.filter(x=>x[1]!==''),web:v('pweb'),acepto:true})});
+    const d=await r.json();ok=!!(d&&d.ok)}catch(x){}
+  if(!ok){b.disabled=false;b.textContent='Enviar solicitud ✦';b.insertAdjacentElement('beforebegin',err);
+    const txt=encodeURIComponent('¡Hola Soraya! Quería pedirte un presupuesto para '+DESTF[k][0]+':\n'+R.filter(x=>x[1]).map(x=>'• '+x[0]+': '+x[1]).join('\n'));
+    err.innerHTML=`No se ha podido enviar. Revisa tu conexión e inténtalo de nuevo, o <a href="https://wa.me/34675884719?text=${txt}" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">envíamelo por WhatsApp</a>.`;err.hidden=false;return}
+  mbody.innerHTML=`<div class="gf"><div class="ok"><div class="big">🏰</div><h4>¡Gracias, ${escH(v('pn').split(' ')[0])}!</h4>
+  <p>He recibido tu solicitud para <b>${DESTF[k][0]}</b>. Te preparo un presupuesto a medida y te escribo muy pronto.</p>
+  <p>Te he enviado un email de confirmación a <b>${escH(v('pe'))}</b>. Si no lo ves, mira en spam o promociones.</p>
+  <p style="margin-top:16px;font-size:14px">¿Te corre prisa? <a href="https://wa.me/34675884719" target="_blank" rel="noopener" style="color:var(--b);font-weight:600">Escríbeme por WhatsApp</a></p></div></div>`});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
