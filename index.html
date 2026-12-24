@@ -370,12 +370,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
   <div class="wrap">
     <p class="k">Opiniones</p>
     <h2>Lo que dicen <i>mis viajeros</i></h2>
-    <div class="grid reviews">
-      <!-- OPINIONES: sustituir por opiniones reales con permiso del cliente -->
-      <div class="rev reveal"><div class="st">★★★★★</div><p>«[Aquí irá la opinión real de un cliente]»</p><small>— Nombre o inicial · Destino</small></div>
-      <div class="rev reveal"><div class="st">★★★★★</div><p>«[Aquí irá la opinión real de un cliente]»</p><small>— Nombre o inicial · Destino</small></div>
-      <div class="rev reveal"><div class="st">★★★★★</div><p>«[Aquí irá la opinión real de un cliente]»</p><small>— Nombre o inicial · Destino</small></div>
-    </div>
+    <div class="grid reviews" id="revs"></div>
   </div>
 </section>
 
@@ -503,6 +498,11 @@ document.addEventListener('click',e=>{
 });
 /* Guías gratis: pide nombre y email, avisa a Google (Apps Script) y da la descarga */
 const GUIA_URL='https://script.google.com/macros/s/AKfycbye2p5ZthAV24glIPLrzi9OB5aUNZmRWmVmg7m8762geXz6Ve7N3aKieMI4WnVBRjSJ/exec';
+/* Opiniones reales: las que Soraya marca en su app para mostrar en la web */
+(async()=>{try{const r=await fetch(GUIA_URL+'?accion=opiniones-web');const d=await r.json();const L=(d&&d.opiniones)||[];if(!L.length)return;
+  const es=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('revs').innerHTML=L.map(o=>`<div class="rev">${o.r?`<div class="st" aria-label="${o.r} de 5 estrellas">${'★'.repeat(o.r)}</div>`:''}<p>«${es(o.t)}»</p><small>— ${es(o.n)}${o.d?' · '+es(o.d):''}</small></div>`).join('');
+  document.getElementById('opiniones').hidden=false}catch(e){}})();
 const GUIAS={paris:['Disneyland París','guias/guia-disneyland-paris-2027.pdf'],wdw:['Walt Disney World','guias/guia-walt-disney-world-2027.pdf'],california:['Disneyland California','guias/guia-disneyland-california-2027.pdf']};
 const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guiaForm(k){const [t]=GUIAS[k];
