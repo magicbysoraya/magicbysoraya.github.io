@@ -160,6 +160,37 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
 /* whatsapp flotante */
 .wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .wa svg{width:30px;height:30px;fill:#fff}
+/* test */
+.quiz{background:radial-gradient(900px 500px at 80% 0%,#8E1238 0%,var(--b) 50%,var(--b2) 100%);color:var(--c)}
+.quiz h2{color:var(--c)}.quiz h2 i{color:var(--gl)}.quiz .k{color:var(--gl)}.quiz .lead{opacity:.94}
+.qz{background:var(--c);color:var(--t);border-radius:24px;max-width:720px;margin:30px auto 0;padding:28px 26px;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.qz .dots{display:flex;gap:6px;margin-bottom:16px}.qz .dots i{flex:1;height:5px;border-radius:5px;background:rgba(193,154,91,.3)}.qz .dots i.on{background:var(--g)}
+.qz .qn{font-family:Cz;font-weight:700;font-size:11.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--g)}
+.qz h3{font-size:clamp(24px,4vw,30px);margin:6px 0 18px}
+.qz .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qz .ops button{font:inherit;font-size:15px;text-align:left;background:#fff;border:1.5px solid rgba(116,7,42,.2);border-radius:16px;padding:14px 16px;cursor:pointer;color:var(--t);transition:border-color .15s,background .15s}
+.qz .ops button:hover{border-color:var(--b);background:#fff8f2}
+.qz .back{background:none;border:0;color:var(--b);font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-top:16px;padding:0}
+.qz .res{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}
+.qz .res img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.qz .res h3{font-size:clamp(28px,5vw,40px);margin:4px 0 10px}
+.qz .res p{margin:0 0 12px;font-size:15.5px}
+.qz .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.qz .gf{padding:0}
+.qz .skip{display:block;margin:12px auto 0;background:none;border:0;color:#8a7a70;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+@media (max-width:640px){.qz{padding:22px 18px}.qz .res{grid-template-columns:1fr}}
+/* calendario */
+.cfil{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cfil button{font:inherit;font-size:14px;padding:9px 16px;border-radius:22px;border:1px solid rgba(116,7,42,.28);background:#fff;color:var(--t);cursor:pointer}
+.cfil button.on{background:var(--b);border-color:var(--b);color:var(--c)}
+.cal{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:20px}
+.ev{background:#fff;border-radius:20px;padding:22px;box-shadow:0 2px 14px rgba(116,7,42,.07);display:flex;flex-direction:column}
+.ev .when{font-family:Cz;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+.ev h3{font-size:22px;margin:6px 0 4px}
+.ev .dst{font-size:13px;font-weight:600;color:var(--b);margin-bottom:8px}
+.ev p{margin:0 0 14px;font-size:14.5px;flex:1}
+.ev .btn{align-self:flex-start}
+.cnote{font-size:13.5px;color:#6b5d55;margin-top:20px}
 /* modal */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(40,5,18,.6);display:none;align-items:center;justify-content:center;padding:14px}
 .modal.on{display:flex}
@@ -263,6 +294,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
       <a href="#destinos">Destinos</a>
       <a href="#como-trabajo">Cómo trabajo</a>
       <a href="#guias">Guías gratis</a>
+      <a href="#calendario">Calendario</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#destinos" class="btn small">Pide presupuesto</a>
@@ -293,7 +325,7 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
   <div class="wrap">
     <p class="k">Elige tu destino</p>
     <h2>¿A dónde <i>soñáis ir?</i></h2>
-    <p class="lead">Pulsa en tu destino, rellena el cuestionario en un par de minutos y te preparo un presupuesto personalizado.</p>
+    <p class="lead">Pulsa en tu destino, rellena el cuestionario en un par de minutos y te preparo un presupuesto personalizado. ¿No sabéis cuál elegir? <a href="#test" style="color:var(--b);font-weight:600">Haced mi test</a>.</p>
     <div class="grid dest">
       <div class="dcard reveal"><div class="top t1"><img src="img/destinos/paris.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Disneyland París</h3><p>La magia Disney a dos horas de avión. Perfecto para una escapada en familia o en pareja.</p><button class="btn small" data-form="paris">Presupuesto ✦</button></div></div>
       <div class="dcard reveal"><div class="top t2"><img src="img/destinos/walt-disney-world.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Walt Disney World</h3><p>Orlando, Florida: 4 parques, 2 parques acuáticos y el viaje Disney más completo.</p><button class="btn small" data-form="wdw">Presupuesto ✦</button></div></div>
@@ -330,6 +362,15 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
       <div class="gcard reveal"><img src="img/guia-universal-orlando-2027.jpg" alt="Portada de la guía Universal Orlando 2027" loading="lazy"><h3>Universal Orlando 2027</h3><a class="btn small" href="guias/guia-universal-orlando-2027.pdf" target="_blank" rel="noopener" data-guia="universal">Descargar gratis</a></div>
       <div class="gcard reveal"><img src="img/guia-crucero-disney-2027.jpg" alt="Portada de la guía Crucero Disney 2027" loading="lazy"><h3>Crucero Disney 2027</h3><a class="btn small" href="guias/guia-crucero-disney-2027.pdf" target="_blank" rel="noopener" data-guia="crucero">Descargar gratis</a></div>
     </div>
+  </div>
+</section>
+
+<section id="test" class="quiz">
+  <div class="wrap">
+    <p class="k">Test gratis · 1 minuto</p>
+    <h2>¿Qué destino Disney <i>es para vosotros?</i></h2>
+    <p class="lead">Responde a 6 preguntas rápidas y te digo qué destino encaja mejor con vuestra familia, vuestro tiempo y vuestro presupuesto.</p>
+    <div class="qz" id="qz" aria-live="polite"></div>
   </div>
 </section>
 
@@ -390,7 +431,18 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
   </div>
 </section>
 
-<section id="preguntas">
+<section id="calendario">
+  <div class="wrap">
+    <p class="k">Calendario Disney 2027</p>
+    <h2>Las épocas <i>más especiales</i></h2>
+    <p class="lead">Halloween, Navidad, festivales y aniversarios: así se viste cada destino a lo largo del año. Elige vuestro momento y te preparo el viaje.</p>
+    <div class="cfil" id="cfil"></div>
+    <div class="grid cal" id="cal"></div>
+    <p class="cnote">Fechas orientativas: cada parque confirma las fechas exactas cada año. Pregúntame y te digo qué encaja con vuestro viaje.</p>
+  </div>
+</section>
+
+<section id="preguntas" class="alt">
   <div class="wrap">
     <p class="k">Preguntas frecuentes</p>
     <h2 style="text-align:center">¿Tienes <i>dudas?</i></h2>
@@ -644,6 +696,80 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* ---- Test: ¿qué destino Disney es para vosotros? ---- */
+const QZ=[
+ ['¿Quiénes viajáis?',[['En pareja o solo adultos',{universal:1,crucero:1,wdw:1}],['Con niños pequeños (menos de 7 años)',{paris:2,crucero:1,wdw:1}],['Con niños de 7 a 12 años',{wdw:2,universal:1}],['Con adolescentes',{universal:2,wdw:1}],['Con amigos',{universal:2,paris:1}]]],
+ ['¿Cuántos días tenéis para el viaje?',[['3 o 4 días',{paris:3}],['De 5 a 7 días',{paris:1,crucero:2,california:1}],['De 8 a 10 días',{wdw:2,universal:1,california:1}],['Más de 10 días',{wdw:3,universal:1}]]],
+ ['¿Qué presupuesto tenéis en mente?',[['Ajustado',{paris:3}],['Medio',{paris:1,wdw:1,universal:1,california:1}],['Amplio, queremos darnos un capricho',{wdw:2,crucero:2,california:1}]]],
+ ['¿Qué os hace más ilusión?',[['Castillos, princesas y personajes',{paris:2,wdw:2,california:1}],['Montañas rusas y adrenalina',{universal:3,wdw:1}],['Harry Potter y Super Nintendo',{universal:4}],['Relax, mar y que nos lo den todo hecho',{crucero:4}],['Un poco de todo',{wdw:2,paris:1}]]],
+ ['¿Y el avión?',[['Mejor un vuelo corto',{paris:5}],['No nos importa cruzar el océano',{wdw:1,universal:1,california:1,crucero:1}]]],
+ ['¿Cuándo os gustaría viajar?',[['En los próximos 3 meses'],['En 3 a 6 meses'],['En 6 a 12 meses'],['Dentro de más de un año'],['Aún no lo sé']]]];
+const QR={
+ paris:['Disneyland París','img/destinos/paris.jpg','Lo tenéis a dos horas de avión, en pocos días se disfruta muchísimo y es el destino Disney con mejor relación calidad-precio desde España. Perfecto para vivir la magia sin complicaciones.'],
+ wdw:['Walt Disney World','img/destinos/walt-disney-world.jpg','Cuatro parques temáticos, parques acuáticos y hoteles de ensueño: es el viaje Disney más completo. Ideal si tenéis días por delante y queréis vivirlo todo a lo grande.'],
+ universal:['Universal Orlando','img/destinos/universal-orlando.jpg','Harry Potter, Super Nintendo, superhéroes y algunas de las mejores montañas rusas del mundo. Y está al lado de Walt Disney World, así que se pueden combinar.'],
+ crucero:['Crucero Disney','img/destinos/crucero-disney.jpg','Personajes, espectáculos, clubs para los peques y descanso para los mayores, sin hacer y deshacer maletas. La forma más relajada de vivir la magia.'],
+ california:['Disneyland California','img/destinos/disneyland-california.jpg','El parque donde empezó todo, con dos parques uno frente al otro y el encanto de California. Se combina de maravilla con una ruta por la costa oeste.']};
+const qzEl=document.getElementById('qz');let qzA=[];
+function qzScore(){const sc={paris:0,wdw:0,universal:0,crucero:0,california:0};qzA.forEach((a,i)=>{const w=QZ[i][1][a][1];if(w)for(const k in w)sc[k]+=w[k]});
+  return Object.keys(sc).sort((a,b)=>sc[b]-sc[a])}
+function qzShow(){const i=qzA.length;
+  if(i<QZ.length){const [t,ops]=QZ[i];
+    qzEl.innerHTML=`<div class="dots">${QZ.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="qn">Pregunta ${i+1} de ${QZ.length}</div><h3>${t}</h3>
+    <div class="ops">${ops.map((o,j)=>`<button type="button" data-qa="${j}">${o[0]}</button>`).join('')}</div>${i?'<button type="button" class="back" data-qb>‹ Volver</button>':''}`;return}
+  const k=qzScore()[0];
+  qzEl.innerHTML=`<div class="dots">${QZ.map(()=>'<i class="on"></i>').join('')}</div><div class="qn">¡Ya tengo vuestro destino!</div><h3>Te envío el resultado y mi guía gratis</h3>
+  <form class="gf" id="qzf" novalidate><p class="in">Déjame tu nombre y tu email: te muestro vuestro destino y te envío la guía de ese destino para que empecéis a soñar.</p>
+  <label for="qn">Nombre</label><input type="text" id="qn" name="nombre" autocomplete="given-name" maxlength="80">
+  <label for="qe">Email</label><input type="email" id="qe" name="email" autocomplete="email" maxlength="120">
+  <div class="hp" aria-hidden="true"><label>No rellenar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+  <label class="ck"><input type="checkbox" id="qa"><span>Acepto recibir la guía y novedades de Magic by Soraya por email. Puedo darme de baja cuando quiera. <a href="#" data-legal>Privacidad</a></span></label>
+  <p class="err" id="qerr" hidden></p><button class="btn" type="submit">Ver nuestro destino ✦</button></form>
+  <button type="button" class="skip" data-qs>Prefiero ver el resultado sin dejar mi email</button>`;qzEl.dataset.k=k}
+function qzResult(nombre,enviada){const o=qzScore(),k=o[0],[t,img,txt]=QR[k],[t2]=QR[o[1]];
+  qzEl.innerHTML=`<div class="res"><img src="${img}" alt="${t}"><div><div class="qn">${nombre?escH(nombre)+', vuestro destino es':'Vuestro destino es'}</div><h3>${t}</h3><p>${txt}</p>
+  <p style="font-size:14px;color:#6b5d55">También os encajaría: <b>${t2}</b>.${enviada?' Te he enviado la guía de '+t+' a tu email.':''}</p>
+  <div class="acts"><button class="btn" data-form="${k}">Pedir presupuesto</button>${enviada?'':`<a class="btn line" href="${GUIAS[k][1]}" target="_blank" rel="noopener">Ver la guía gratis</a>`}</div>
+  <button type="button" class="back" data-qr>Repetir el test</button></div></div>`}
+qzEl.addEventListener('click',e=>{const a=e.target.closest('[data-qa]');if(a){qzA.push(+a.dataset.qa);qzShow();return}
+  if(e.target.closest('[data-qb]')){qzA.pop();qzShow();return}
+  if(e.target.closest('[data-qs]')){qzResult('',false);return}
+  if(e.target.closest('[data-qr]')){qzA=[];qzShow();qzEl.scrollIntoView({block:'center'})}});
+qzEl.addEventListener('submit',async e=>{e.preventDefault();const fm=e.target,err=document.getElementById('qerr'),nombre=fm.nombre.value.trim(),email=fm.email.value.trim();
+  const fail=m=>{err.textContent=m;err.hidden=false};
+  if(!nombre)return fail('Escribe tu nombre.');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return fail('Revisa tu email, parece que no está bien escrito.');
+  if(!document.getElementById('qa').checked)return fail('Para enviarte el resultado y la guía necesito que aceptes la casilla.');
+  err.hidden=true;const b=fm.querySelector('button[type=submit]');b.disabled=true;b.textContent='Un momento…';let enviada=false;
+  try{const r=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'guia',guia:qzEl.dataset.k,nombre,email,whatsapp:'',cuando:QZ[5][1][qzA[5]][0],web:fm.web.value,acepto:true})});
+    const d=await r.json();enviada=!!(d&&d.ok&&!d.sinEmail)}catch(x){}
+  qzResult(nombre,enviada)});
+qzShow();
+/* ---- Calendario Disney ---- */
+const CALD={paris:'Disneyland París',wdw:'Walt Disney World',universal:'Universal Orlando',california:'Disneyland California',crucero:'Crucero Disney'};
+const EVS=[
+ [1,'wdw','Enero y febrero','Festival de las Artes de EPCOT','Arte, música, espectáculos y gastronomía por todo EPCOT. Una época tranquila y con buen tiempo para visitar Orlando.'],
+ [1,'california','Enero y febrero','Año Nuevo Lunar','Disney California Adventure celebra el Año Nuevo Lunar con desfiles, comida y decoración especial.'],
+ [2,'universal','De febrero a abril','Mardi Gras en Universal','Desfiles de carrozas, música en directo y sabores de Nueva Orleans en Universal Studios Florida.'],
+ [3,'wdw','Primavera','Festival de las Flores de EPCOT','Jardines espectaculares, esculturas de personajes hechas con plantas y conciertos al aire libre.'],
+ [3,'california','Primavera','Festival de Gastronomía y Vino','Disney California Adventure se llena de puestos con platos y vinos de California.'],
+ [4,'paris','Abril de 2027','Disneyland París cumple 35 años','El 12 de abril de 1992 abrió sus puertas. Un aniversario muy especial para visitar el parque: estad atentos a las celebraciones.'],
+ [8,'wdw','De agosto a octubre','Fiesta de Halloween en Magic Kingdom','Noches seleccionadas con desfile, fuegos artificiales, personajes disfrazados y caramelos. Con entrada aparte.'],
+ [8,'wdw','De finales de verano a otoño','Festival de Gastronomía y Vino de EPCOT','El festival más popular de EPCOT: puestos con platos de todo el mundo para ir probando.'],
+ [9,'universal','Septiembre y octubre','Halloween Horror Nights','Las famosas noches del terror de Universal, con casas encantadas de películas y series. Con entrada aparte y pensado para adultos.'],
+ [9,'california','Septiembre y octubre','Halloween en Disneyland','Calabazas, villanos y la fiesta nocturna de Halloween, con entrada aparte.'],
+ [9,'crucero','Septiembre y octubre','Halloween en alta mar','Los barcos se decoran de Halloween, con fiesta de disfraces y actividades para toda la familia.'],
+ [10,'paris','Octubre','Halloween en Disneyland París','El parque se llena de calabazas, villanos y decoración de otoño. Una de las épocas más bonitas del año.'],
+ [11,'paris','De mediados de noviembre a principios de enero','Navidad en Disneyland París','El gran árbol de Main Street, espectáculos navideños y personajes con trajes de invierno.'],
+ [11,'wdw','Noviembre y diciembre','Fiesta de Navidad en Magic Kingdom','Noches seleccionadas con desfile navideño, nieve en Main Street y fuegos artificiales especiales. Con entrada aparte.'],
+ [11,'universal','Noviembre y diciembre','Navidad en Universal','Decoración navideña, desfile y el castillo de Hogwarts iluminado para las fiestas.'],
+ [11,'california','De noviembre a principios de enero','Navidad en Disneyland','El castillo nevado, desfiles navideños y la magia de las fiestas en el parque donde empezó todo.'],
+ [11,'crucero','Noviembre y diciembre','Navidad en alta mar','Árboles de Navidad, personajes con trajes navideños y celebraciones especiales a bordo.']];
+let calF='';
+function calShow(){document.getElementById('cfil').innerHTML=[['','Todos'],...Object.entries(CALD)].map(([k,l])=>`<button type="button" data-cf="${k}" class="${k===calF?'on':''}">${l}</button>`).join('');
+  document.getElementById('cal').innerHTML=EVS.filter(e=>!calF||e[1]===calF).map(([,k,w,t,x])=>`<div class="ev"><div class="when">${w}</div><h3>${t}</h3><div class="dst">${CALD[k]}</div><p>${x}</p><button class="btn small" data-form="${k}">Presupuesto para estas fechas</button></div>`).join('')}
+document.getElementById('cfil').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b){calF=b.dataset.cf;calShow()}});
+calShow();
 /* Enlace directo a un cuestionario: magicbysoraya.github.io/#presupuesto-paris */
 function hashForm(){const m=location.hash.match(/^#presupuesto-(\w+)$/);if(m&&DESTF[m[1]]){document.getElementById('destinos').scrollIntoView();presuForm(m[1])}}
 hashForm();window.addEventListener('hashchange',hashForm);
