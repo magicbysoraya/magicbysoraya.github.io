@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu presupuesto · Magic by Soraya</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#74072A">
+<meta property="og:title" content="Tu presupuesto de viaje">
+<meta property="og:description" content="Magic by Soraya · Viajes a destinos Disney">
+<meta property="og:image" content="img/guia-disneyland-paris-2027.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Cg;font-weight:700;font-display:swap;src:url(fonts/cg7.woff)}
+@font-face{font-family:Cg;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cgi5.woff)}
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/m4.woff)}
+@font-face{font-family:M;font-weight:600;font-display:swap;src:url(fonts/m6.woff)}
+@font-face{font-family:Cz;font-weight:500;font-display:swap;src:url(fonts/cz5.woff)}
+:root{--b:#74072A;--b2:#5A0520;--g:#C19A5B;--gl:#E3C58E;--c:#FBF6EF;--t:#3b2a2f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:M,system-ui,sans-serif;color:var(--t);background:var(--c);display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.hero{position:relative;width:100%;height:38vh;min-height:220px;max-height:380px;background:var(--b) center/cover no-repeat;border-bottom:3px solid var(--g)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(116,7,42,.15),rgba(116,7,42,.45))}
+main{width:100%;max-width:640px;padding:0 22px 40px;text-align:center;margin-top:-58px;position:relative;z-index:1}
+.card{background:#fff;border-radius:24px;padding:30px 22px 28px;box-shadow:0 14px 40px rgba(116,7,42,.12)}
+.logo{width:200px;max-width:70%;margin:0 auto 14px;display:block}
+.k{font-family:Cz,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--g);font-size:12px;margin:0}
+h1{font-family:Cg,serif;font-weight:700;color:var(--b);font-size:clamp(28px,7vw,40px);line-height:1.05;margin:10px 0 6px}
+.sub{font-family:Cg,serif;font-style:italic;font-size:19px;color:#6b5a55;margin:0 0 22px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 8px;max-width:460px}
+.cd div{background:var(--b);color:#fff;border-radius:16px;padding:14px 4px 10px}
+.cd b{display:block;font-family:Cg,serif;font-size:clamp(30px,9vw,44px);line-height:1}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gl)}
+.cd div:first-child{background:var(--g)}
+.cd div:first-child span{color:#fff}
+.msg{font-family:Cg,serif;font-style:italic;font-size:22px;color:var(--b);margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;font-size:15px}
+.btn svg{width:20px;height:20px}
+footer{font-size:12px;color:#8a7a70;margin-top:20px}
+footer a{color:var(--b)}
+.sec{text-align:left;margin:22px 0 0}
+.sec h2{font-family:Cz,serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);font-size:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #efe4d6}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kv div{background:#fbf6ef;border-radius:14px;padding:10px 12px}
+.kv span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a8a80}
+.kv b{font-size:14.5px;font-weight:600;color:var(--t)}
+.kv .w{grid-column:1/-1}
+ul.inc{list-style:none;margin:0;padding:0}
+ul.inc li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-bottom:1px solid #f3ebe0}
+ul.inc li:last-child{border:0}
+ul.inc li::before{content:"✦";position:absolute;left:4px;color:var(--g)}
+.lnk{display:inline-block;margin-top:14px;color:var(--b);font-weight:600;font-size:14px}
+@media(max-width:420px){.kv{grid-template-columns:1fr}}
+.tot{font-family:Cg,serif;font-weight:700;font-size:clamp(36px,10vw,50px);color:var(--b);text-align:center;margin:4px 0 2px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid #eadccb;border-radius:16px;padding:12px 14px;margin:0 0 8px;cursor:pointer;background:#fff}
+.opt input{accent-color:var(--b);width:20px;height:20px;margin:0}
+.opt span{flex:1;font-weight:600;font-size:14.5px}
+.opt b{font-family:Cg,serif;font-size:24px;color:var(--b)}
+.opt:has(input:checked){border-color:var(--b);background:#fbf3f5}
+.note{font-size:13px;color:#7d6d64;line-height:1.5;margin:10px 0 0}
+.warn{background:#fff6e6;border:1px solid #efd9ac;border-radius:14px;padding:10px 12px;font-size:13.5px;margin:12px 0 0}
+textarea{width:100%;border:1.5px solid #eadccb;border-radius:14px;padding:12px;font:inherit;font-size:15px;min-height:84px;resize:vertical;background:#fff;color:var(--t)}
+textarea:focus{outline:2px solid var(--gl);border-color:var(--g)}
+.acts{display:grid;gap:10px;margin-top:14px}
+.b1,.b2{border:0;border-radius:999px;padding:15px 20px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.b1{background:var(--b);color:#fff;box-shadow:0 8px 20px rgba(116,7,42,.25)}
+.b2{background:#fff;color:var(--b);border:1.5px solid var(--b)}
+.b1:disabled,.b2:disabled{opacity:.6}
+.done{background:#f2f8f3;border:1px solid #b9d9c0;border-radius:18px;padding:18px;text-align:center}
+.done h3{font-family:Cg,serif;font-size:26px;color:#2f6b3d;margin:0 0 6px}
+.done p{margin:0;font-size:14.5px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="hero" id="hero"></div>
+<main>
+  <div class="card">
+    <img class="logo" src="img/logo.png" alt="Magic by Soraya · Viajes a destinos Disney">
+    <p class="k" id="k">Tu presupuesto</p>
+    <h1 id="h">Vuestro viaje mágico</h1>
+    <p class="sub" id="sub"></p>
+    <div id="app"></div>
+  </div>
+  <footer>Magic by Soraya · Viajes a destinos Disney · <a href="./">magicbysoraya.github.io</a></footer>
+</main>
+<script>
+const es=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function datos(){try{let s=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+const DN={paris:'Disneyland París',wdw:'Walt Disney World',universal:'Universal Orlando',crucero:'Crucero Disney',california:'Disneyland California'};
+const PH={paris:'paris.jpg',wdw:'walt-disney-world.jpg',universal:'universal-orlando.jpg',crucero:'crucero-disney.jpg',california:'disneyland-california.jpg'};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pd=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fl=s=>{const d=pd(s);return d?d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear():''};
+const fs=s=>{const d=pd(s);return d?d.getDate()+' '+MES[d.getMonth()].slice(0,3):''};
+function rango(a,b){const x=pd(a),y=pd(b);if(!x)return'';if(!y||a===b)return fl(a);if(x.getFullYear()!==y.getFullYear())return'Del '+fl(a)+' al '+fl(b);
+  if(x.getMonth()!==y.getMonth())return'Del '+x.getDate()+' de '+MES[x.getMonth()]+' al '+y.getDate()+' de '+MES[y.getMonth()]+' de '+y.getFullYear();return'Del '+x.getDate()+' al '+y.getDate()+' de '+MES[y.getMonth()]+' de '+y.getFullYear()}
+addEventListener('hashchange',()=>location.reload());
+const D=datos();
+if(D&&PH[D.k])document.getElementById('hero').style.backgroundImage=`url(img/destinos/${PH[D.k]})`;
+const WA='https://wa.me/34675884719';
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+const GUIA_URL='https://script.google.com/macros/s/AKfycbye2p5ZthAV24glIPLrzi9OB5aUNZmRWmVmg7m8762geXz6Ve7N3aKieMI4WnVBRjSJ/exec';
+const app=document.getElementById('app');
+const waBtn=(txt,lab)=>`<a class="btn" href="${WA}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${WAI}${lab||'Escribir a Soraya'}</a>`;
+if(!D||!D.i){app.innerHTML=`<p>Este enlace no está completo. Pídeme que te lo envíe de nuevo.</p>${waBtn('¡Hola Soraya! El enlace del presupuesto no me funciona.')}`}
+else{
+  const dn=DN[D.k]||D.dn||'',LS='msAcepto:'+D.i;
+  document.getElementById('k').textContent='Presupuesto'+(dn?' · '+dn:'');
+  document.getElementById('h').innerHTML=D.n?`${es(D.n)}, este es vuestro viaje`:'Vuestro viaje mágico';
+  document.getElementById('sub').textContent=D.t||rango(D.s,D.e);
+  document.title=(D.t||'Tu presupuesto')+' · Magic by Soraya';
+  const kv=[['Destino',dn],['Fechas',rango(D.s,D.e)],['Viajeros',D.p],['Alojamiento',(D.h||[]).join(' · ')],['Referencia',D.r]].filter(x=>x[1]);
+  const today=new Date();today.setHours(0,0,0,0);const cad=pd(D.v),caducado=cad&&cad<today;
+  const opts=Array.isArray(D.o)&&D.o.length>1?D.o:null;
+  app.innerHTML=`<div class="sec"><h2>Resumen</h2><div class="kv">${kv.map(([a,b],i)=>`<div class="${a==='Alojamiento'||a==='Fechas'&&b.length>26?'w':''}"><span>${a}</span><b>${es(b)}</b></div>`).join('')}</div></div>
+   ${(D.inc||[]).length?`<div class="sec"><h2>Incluye</h2><ul class="inc">${D.inc.map(x=>`<li>${es(x)}</li>`).join('')}</ul></div>`:''}
+   <div class="sec"><h2>Precio</h2>${opts?`<p class="note" style="margin:0 0 10px">Elige la opción que prefieras:</p>${opts.map((o,i)=>`<label class="opt"><input type="radio" name="op" value="${es(o[0])}" ${i===0?'checked':''}><span>${es(o[0])}</span><b>${es(o[1])}</b></label>`).join('')}`:`<div class="tot">${es(D.tt||'')}</div><p class="note" style="text-align:center;margin-top:0">Precio total para todos los viajeros</p>`}
+   ${D.v?`<p class="note" style="text-align:center">${caducado?'':'Presupuesto válido hasta el '+fl(D.v)+'.'} Tenéis todos los detalles en el PDF que os he enviado.</p>`:''}
+   ${caducado?`<div class="warn">Este presupuesto caducó el ${fl(D.v)}. Puedes responder igualmente: revisaré la disponibilidad y el precio actual antes de reservar.</div>`:''}</div>
+   <div class="sec" id="resp"></div>`;
+  const resp=document.getElementById('resp');
+  function form(){resp.innerHTML=`<h2>¿Qué os parece?</h2>
+    <textarea id="com" maxlength="600" placeholder="Si quieres, añade un comentario o cuéntame tus dudas (opcional)"></textarea>
+    <div class="acts"><button class="b1" data-r="acepto">Acepto el presupuesto</button><button class="b2" data-r="dudas">Tengo dudas o quiero cambiar algo</button></div>
+    <p class="note">Aceptar no supone ningún pago todavía. Comprobaré la disponibilidad, haré la reserva y te enviaré la confirmación con los pasos para el pago.</p>`}
+  function hecho(a,again){const ok=a.r==='acepto',txt=ok?`¡Hola Soraya! Acabo de aceptar el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}${a.o?' · '+a.o:''}.`:`¡Hola Soraya! Tengo algunas dudas sobre el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}.`;
+    resp.innerHTML=`<div class="done"><h3>${ok?'¡Qué ilusión!':'¡Gracias por contármelo!'}</h3><p>${ok?'He recibido que aceptáis el presupuesto'+(a.o?' (<b>'+es(a.o)+'</b>)':'')+'. Ahora compruebo la disponibilidad, hago la reserva y te escribo con la confirmación.':'He recibido tu mensaje. Te escribo muy pronto para resolver tus dudas y ajustar lo que haga falta.'}</p>
+      ${again?`<p class="note">Respuesta enviada el ${new Date(a.ts).toLocaleDateString('es-ES')}.</p>`:''}${waBtn(txt,'Escribirme por WhatsApp')}<br><a class="lnk" href="#" id="cambiar">Cambiar mi respuesta</a></div>`;
+    document.getElementById('cambiar').onclick=e=>{e.preventDefault();form()}}
+  let prev=null;try{prev=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
+  if(prev)hecho(prev,true);else form();
+  resp.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;
+    const r=b.dataset.r,op=(document.querySelector('input[name=op]:checked')||{}).value||'',com=document.getElementById('com').value.trim();
+    resp.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent='Enviando…';
+    const a={r,o:op,c:com,ts:new Date().toISOString()};let ok=false;
+    try{const res=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'aceptacion',id:D.i,ref:D.r||'',nombre:D.n||'',viaje:D.t||dn,respuesta:r,opcion:op,comentario:com})});const d=await res.json();ok=!!(d&&d.ok)}catch(x){}
+    if(ok){try{localStorage.setItem(LS,JSON.stringify(a))}catch(x){}hecho(a,false)}
+    else{const txt=(r==='acepto'?`¡Hola Soraya! Acepto el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}${op?' · '+op:''}.`:`¡Hola Soraya! Tengo dudas sobre el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}.`)+(com?' '+com:'');
+      resp.innerHTML=`<div class="warn" style="text-align:center">No se ha podido enviar tu respuesta desde aquí. Envíamela por WhatsApp con un toque:<br>${waBtn(txt,'Enviar por WhatsApp')}<br><a class="lnk" href="#" id="cambiar">Volver</a></div>`;
+      document.getElementById('cambiar').onclick=ev=>{ev.preventDefault();form()}}});
+}
+</script>
+</body>
+</html>

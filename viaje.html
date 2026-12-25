@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vuestro viaje · Magic by Soraya</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#74072A">
+<meta property="og:title" content="Vuestro viaje mágico">
+<meta property="og:description" content="Magic by Soraya · Viajes a destinos Disney">
+<meta property="og:image" content="img/guia-disneyland-paris-2027.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+@font-face{font-family:Cg;font-weight:700;font-display:swap;src:url(fonts/cg7.woff)}
+@font-face{font-family:Cg;font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cgi5.woff)}
+@font-face{font-family:M;font-weight:400;font-display:swap;src:url(fonts/m4.woff)}
+@font-face{font-family:M;font-weight:600;font-display:swap;src:url(fonts/m6.woff)}
+@font-face{font-family:Cz;font-weight:500;font-display:swap;src:url(fonts/cz5.woff)}
+:root{--b:#74072A;--b2:#5A0520;--g:#C19A5B;--gl:#E3C58E;--c:#FBF6EF;--t:#3b2a2f}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:M,system-ui,sans-serif;color:var(--t);background:var(--c);display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.hero{position:relative;width:100%;height:38vh;min-height:220px;max-height:380px;background:var(--b) center/cover no-repeat;border-bottom:3px solid var(--g)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(116,7,42,.15),rgba(116,7,42,.45))}
+main{width:100%;max-width:640px;padding:0 22px 40px;text-align:center;margin-top:-58px;position:relative;z-index:1}
+.card{background:#fff;border-radius:24px;padding:30px 22px 28px;box-shadow:0 14px 40px rgba(116,7,42,.12)}
+.logo{width:200px;max-width:70%;margin:0 auto 14px;display:block}
+.k{font-family:Cz,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--g);font-size:12px;margin:0}
+h1{font-family:Cg,serif;font-weight:700;color:var(--b);font-size:clamp(28px,7vw,40px);line-height:1.05;margin:10px 0 6px}
+.sub{font-family:Cg,serif;font-style:italic;font-size:19px;color:#6b5a55;margin:0 0 22px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto 8px;max-width:460px}
+.cd div{background:var(--b);color:#fff;border-radius:16px;padding:14px 4px 10px}
+.cd b{display:block;font-family:Cg,serif;font-size:clamp(30px,9vw,44px);line-height:1}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gl)}
+.cd div:first-child{background:var(--g)}
+.cd div:first-child span{color:#fff}
+.msg{font-family:Cg,serif;font-style:italic;font-size:22px;color:var(--b);margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;font-size:15px}
+.btn svg{width:20px;height:20px}
+footer{font-size:12px;color:#8a7a70;margin-top:20px}
+footer a{color:var(--b)}
+.sec{text-align:left;margin:22px 0 0}
+.sec h2{font-family:Cz,serif;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--g);font-size:12px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid #efe4d6}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kv div{background:#fbf6ef;border-radius:14px;padding:10px 12px}
+.kv span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a8a80}
+.kv b{font-size:14.5px;font-weight:600;color:var(--t)}
+.kv .w{grid-column:1/-1}
+ul.inc{list-style:none;margin:0;padding:0}
+ul.inc li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-bottom:1px solid #f3ebe0}
+ul.inc li:last-child{border:0}
+ul.inc li::before{content:"✦";position:absolute;left:4px;color:var(--g)}
+.lnk{display:inline-block;margin-top:14px;color:var(--b);font-weight:600;font-size:14px}
+@media(max-width:420px){.kv{grid-template-columns:1fr}}
+.cd{margin-top:4px}
+.live{font-family:Cg,serif;font-style:italic;font-size:24px;color:var(--b);margin:6px 0 0}
+.rows{display:grid;gap:8px}
+.row{display:flex;gap:12px;align-items:flex-start;background:#fbf6ef;border-radius:14px;padding:11px 13px}
+.row .d{flex:0 0 58px;text-align:center;font-family:Cg,serif;font-weight:700;color:var(--b);font-size:20px;line-height:1}
+.row .d small{display:block;font-family:M,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a8a80;margin-top:3px}
+.row .x{flex:1;font-size:14px;line-height:1.45}
+.row .x b{display:block;font-size:14.5px}
+.row .x i{font-style:normal;color:#8a7a70;font-size:13px}
+.row .x .p{font-family:Cz,serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}
+.row.hoy{background:#fbf0f3;outline:2px solid var(--b)}
+.st{flex:0 0 auto;font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;background:#fff;color:#8a7a70;align-self:center}
+.st.ok{background:#e6f2e9;color:#2f6b3d}.st.late{background:#fbe5e7;color:#a3283b}
+.nx{background:var(--b);color:#fff;border-radius:16px;padding:14px;margin-bottom:10px;text-align:center}
+.nx span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gl)}
+.nx b{font-family:Cg,serif;font-size:26px}
+.refs{list-style:none;margin:0;padding:0}
+.refs li{background:#fbf6ef;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14.5px;font-weight:600;letter-spacing:.02em}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:block;text-align:center;background:#fff;border:1.5px solid #eadccb;border-radius:14px;padding:13px 8px;color:var(--b);text-decoration:none;font-weight:600;font-size:14px}
+.tip{font-size:12.5px;color:#8a7a70;margin:18px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="hero" id="hero"></div>
+<main>
+  <div class="card">
+    <img class="logo" src="img/logo.png" alt="Magic by Soraya · Viajes a destinos Disney">
+    <p class="k" id="k">Vuestro viaje</p>
+    <h1 id="h">Vuestro viaje mágico</h1>
+    <p class="sub" id="sub"></p>
+    <div class="cd" id="cd" hidden><div><b id="cdd">0</b><span>días</span></div><div><b id="cdh">0</b><span>horas</span></div><div><b id="cdm">0</b><span>min</span></div><div><b id="cds">0</b><span>seg</span></div></div>
+    <p class="live" id="live" hidden></p>
+    <div id="app"></div>
+  </div>
+  <footer>Magic by Soraya · Viajes a destinos Disney · <a href="./">magicbysoraya.github.io</a></footer>
+</main>
+<script>
+const es=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function datos(){try{let s=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}catch(e){return null}}
+const DN={paris:'Disneyland París',wdw:'Walt Disney World',universal:'Universal Orlando',crucero:'Crucero Disney',california:'Disneyland California'};
+const PH={paris:'paris.jpg',wdw:'walt-disney-world.jpg',universal:'universal-orlando.jpg',crucero:'crucero-disney.jpg',california:'disneyland-california.jpg'};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const pd=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fl=s=>{const d=pd(s);return d?d.getDate()+' de '+MES[d.getMonth()]+' de '+d.getFullYear():''};
+const fs=s=>{const d=pd(s);return d?d.getDate()+' '+MES[d.getMonth()].slice(0,3):''};
+function rango(a,b){const x=pd(a),y=pd(b);if(!x)return'';if(!y||a===b)return fl(a);if(x.getFullYear()!==y.getFullYear())return'Del '+fl(a)+' al '+fl(b);
+  if(x.getMonth()!==y.getMonth())return'Del '+x.getDate()+' de '+MES[x.getMonth()]+' al '+y.getDate()+' de '+MES[y.getMonth()]+' de '+y.getFullYear();return'Del '+x.getDate()+' al '+y.getDate()+' de '+MES[y.getMonth()]+' de '+y.getFullYear()}
+addEventListener('hashchange',()=>location.reload());
+const D=datos();
+if(D&&PH[D.k])document.getElementById('hero').style.backgroundImage=`url(img/destinos/${PH[D.k]})`;
+const WA='https://wa.me/34675884719';
+const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+const app=document.getElementById('app');
+const AK={paris:'dlp',wdw:'wdw',universal:'uor',crucero:'dcl',california:'dlr'};
+const DS=['dom','lun','mar','mié','jue','vie','sáb'];
+if(!D||!D.i){app.innerHTML=`<p>Este enlace no está completo. Pídeme que te lo envíe de nuevo.</p><a class="btn" href="${WA}" target="_blank" rel="noopener">${WAI}Escribir a Soraya</a>`}
+else{
+  const dn=DN[D.k]||D.dn||'',S0=pd(D.s),E0=pd(D.e)||S0,today=new Date();today.setHours(0,0,0,0);
+  document.getElementById('k').textContent='Vuestro viaje'+(dn?' · '+dn:'');
+  document.getElementById('h').innerHTML=D.n?`${es(D.n)}, ¡ya queda menos!`:'Vuestro viaje mágico';
+  document.getElementById('sub').textContent=[D.t&&D.t!==dn?D.t:'',rango(D.s,D.e)].filter(Boolean).join(' · ');
+  document.title=(D.n?D.n+' · ':'')+'Vuestro viaje · Magic by Soraya';
+  if(S0){const live=document.getElementById('live');
+    if(E0&&today>E0){document.getElementById('h').innerHTML=D.n?`${es(D.n)}, ¡gracias por viajar conmigo!`:'¡Gracias por viajar conmigo!';live.hidden=false;live.textContent='Espero que disfrutarais muchísimo de la magia.'}
+    else if(today>=S0){document.getElementById('h').innerHTML=D.n?`¡A disfrutar, ${es(D.n)}!`:'¡A disfrutar!';live.hidden=false;live.textContent='Hoy estáis viviendo la magia.'}
+    else{document.getElementById('cd').hidden=false;const tick=()=>{const ms=Math.max(0,S0-new Date()),s=Math.floor(ms/1000);
+      document.getElementById('cdd').textContent=Math.floor(s/86400);document.getElementById('cdh').textContent=Math.floor(s%86400/3600);document.getElementById('cdm').textContent=Math.floor(s%3600/60);document.getElementById('cds').textContent=s%60};tick();setInterval(tick,1000)}}
+  const sec=(t,h)=>h?`<div class="sec"><h2>${t}</h2>${h}</div>`:'';
+  const dbox=s=>{const d=pd(s);return d?`<div class="d">${d.getDate()}<small>${MES[d.getMonth()].slice(0,3)}</small><small style="margin-top:1px">${DS[d.getDay()]}</small></div>`:'<div class="d">·</div>'};
+  const H=D.h||[],F=D.f||[],TK=D.tk||[],DY=D.dy||[],PG=D.pg||[],RF=D.rf||[];
+  const kv=[['Destino',dn],['Viajeros',D.p],['Llegada',S0?fl(D.s):''],['Regreso',D.e?fl(D.e):'']].filter(x=>x[1]);
+  let h=sec('Resumen',`<div class="kv">${kv.map(([a,b])=>`<div><span>${a}</span><b>${es(b)}</b></div>`).join('')}</div>`);
+  h+=sec(H.length>1?'Alojamientos':'Alojamiento',H.length?`<div class="rows">${H.map(x=>`<div class="row">${dbox(x[2])}<div class="x"><b>${es(x[0])}</b>${x[1]?es(x[1])+'<br>':''}<i>${x[2]?'Entrada el '+fs(x[2]):''}${x[3]?' · salida el '+fs(x[3]):''}</i></div></div>`).join('')}</div>`:'');
+  h+=sec('Vuelos',F.length?`<div class="rows">${F.map(x=>`<div class="row">${dbox(x[0])}<div class="x"><b>${es(x[1]||'?')} → ${es(x[2]||'?')}</b>${x[4]?'Salida '+es(x[4]):''}${x[5]?' · llegada '+es(x[5]):''}<br><i>${es(x[3])}</i></div></div>`).join('')}</div>`:'');
+  h+=sec('Entradas',TK.length?`<ul class="inc">${TK.map(x=>`<li>${es(x[0])}${x[1]?` <span style="color:#8a7a70;font-size:13px">· del ${fs(x[1])}${x[2]?' al '+fs(x[2]):''}</span>`:''}</li>`).join('')}</ul>`:'');
+  const tISO=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  h+=sec('Vuestro plan día a día',DY.length?`<div class="rows">${DY.map((x,i)=>`<div class="row${x[0]===tISO?' hoy':''}">${dbox(x[0])}<div class="x">${x[2]?`<span class="p">${es(x[2])}</span>`:''}<b>${es(x[1]||'Día '+(i+1))}</b>${x[3]?`<i>Reserva: ${es(x[3])}</i>`:''}</div></div>`).join('')}</div><p class="tip" style="margin-top:10px">El plan completo, con lo que os recomiendo cada mañana, tarde y noche, está en el PDF que os he enviado.</p>`:'');
+  if(PG.length){const pend=PG.filter(p=>!p[3]),nx=pend.filter(p=>p[2]).sort((a,b)=>a[2].localeCompare(b[2]))[0];
+    h+=sec('Pagos',`${nx?`<div class="nx"><span>Próximo pago</span><b>${es(nx[1])}</b><br>${es(nx[0])} · antes del ${fl(nx[2])}</div>`:pend.length?'':`<div class="nx"><span>Pagos</span><b>¡Todo pagado!</b></div>`}
+      <div class="rows">${PG.map(p=>{const d=pd(p[2]),late=!p[3]&&d&&d<today;return`<div class="row"><div class="x"><b>${es(p[0])}</b><i>${p[2]?(p[3]?'Fecha límite: ':'Antes del ')+fl(p[2]):''}</i></div><div style="flex:0 0 auto;text-align:right"><b style="display:block;font-size:15px;margin-bottom:5px">${es(p[1])}</b><span class="st ${p[3]?'ok':late?'late':''}">${p[3]?'Pagado':'Pendiente'}</span></div></div>`}).join('')}</div>`)}
+  h+=sec('Localizadores',RF.length?`<ul class="refs">${RF.map(x=>`<li>${es(x)}</li>`).join('')}</ul>`:'');
+  const q='?'+new URLSearchParams(Object.entries({n:D.n||'',d:D.s||'',t:dn,k:AK[D.k]||''}).filter(x=>x[1])).toString();
+  if(!E0||today<=E0)h+=sec('Antes de salir',`<div class="links"><a href="tareas.html${q}">Lista de tareas</a><a href="cuenta-atras.html${q}">Cuenta atrás</a></div>`);
+  h+=`<a class="btn" href="${WA}" target="_blank" rel="noopener">${WAI}Escribir a ${es(D.f0||'Soraya')}</a>
+    <p class="tip">Para tenerlo siempre a mano, guárdalo en tu móvil: en iPhone pulsa el botón de compartir y elige «Añadir a pantalla de inicio».</p>`;
+  app.innerHTML=h}
+</script>
+</body>
+</html>
