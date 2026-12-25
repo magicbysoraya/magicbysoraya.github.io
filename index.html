@@ -104,7 +104,7 @@ nav a:not(.btn):hover{color:var(--g)}
 .note b{color:var(--gl)}
 .note .ic{font-size:30px;color:var(--gl);display:flex}
 /* guias */
-.guides{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:34px}
+.guides{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));margin-top:34px}
 .gcard{background:#fff;border-radius:22px;padding:18px;box-shadow:0 2px 14px rgba(116,7,42,.07);text-align:center}
 .gcard img{border-radius:12px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(116,7,42,.18);max-height:300px;width:auto}
 .gcard h3{font-size:22px;margin-bottom:12px}
@@ -327,6 +327,8 @@ footer button{background:none;border:0;color:var(--gl);font:inherit;text-decorat
       <div class="gcard reveal"><img src="img/guia-disneyland-paris-2027.jpg" alt="Portada de la guía Disneyland París 2027" loading="lazy"><h3>Disneyland París 2027</h3><a class="btn small" href="guias/guia-disneyland-paris-2027.pdf" target="_blank" rel="noopener" data-guia="paris">Descargar gratis</a></div>
       <div class="gcard reveal"><img src="img/guia-walt-disney-world-2027.jpg" alt="Portada de la guía Walt Disney World 2027" loading="lazy"><h3>Walt Disney World 2027</h3><a class="btn small" href="guias/guia-walt-disney-world-2027.pdf" target="_blank" rel="noopener" data-guia="wdw">Descargar gratis</a></div>
       <div class="gcard reveal"><img src="img/guia-disneyland-california-2027.jpg" alt="Portada de la guía Disneyland California 2027" loading="lazy"><h3>Disneyland California 2027</h3><a class="btn small" href="guias/guia-disneyland-california-2027.pdf" target="_blank" rel="noopener" data-guia="california">Descargar gratis</a></div>
+      <div class="gcard reveal"><img src="img/guia-universal-orlando-2027.jpg" alt="Portada de la guía Universal Orlando 2027" loading="lazy"><h3>Universal Orlando 2027</h3><a class="btn small" href="guias/guia-universal-orlando-2027.pdf" target="_blank" rel="noopener" data-guia="universal">Descargar gratis</a></div>
+      <div class="gcard reveal"><img src="img/guia-crucero-disney-2027.jpg" alt="Portada de la guía Crucero Disney 2027" loading="lazy"><h3>Crucero Disney 2027</h3><a class="btn small" href="guias/guia-crucero-disney-2027.pdf" target="_blank" rel="noopener" data-guia="crucero">Descargar gratis</a></div>
     </div>
   </div>
 </section>
@@ -503,7 +505,7 @@ const GUIA_URL='https://script.google.com/macros/s/AKfycbye2p5ZthAV24glIPLrzi9OB
   const es=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('revs').innerHTML=L.map(o=>`<div class="rev">${o.r?`<div class="st" aria-label="${o.r} de 5 estrellas">${'★'.repeat(o.r)}</div>`:''}<p>«${es(o.t)}»</p><small>— ${es(o.n)}${o.d?' · '+es(o.d):''}</small></div>`).join('');
   document.getElementById('opiniones').hidden=false}catch(e){}})();
-const GUIAS={paris:['Disneyland París','guias/guia-disneyland-paris-2027.pdf'],wdw:['Walt Disney World','guias/guia-walt-disney-world-2027.pdf'],california:['Disneyland California','guias/guia-disneyland-california-2027.pdf']};
+const GUIAS={paris:['Disneyland París','guias/guia-disneyland-paris-2027.pdf'],wdw:['Walt Disney World','guias/guia-walt-disney-world-2027.pdf'],california:['Disneyland California','guias/guia-disneyland-california-2027.pdf'],universal:['Universal Orlando','guias/guia-universal-orlando-2027.pdf'],crucero:['Crucero Disney','guias/guia-crucero-disney-2027.pdf']};
 const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function guiaForm(k){const [t]=GUIAS[k];
   openModal('Guía gratis · '+t,`<form class="gf" id="gf" novalidate>
@@ -642,6 +644,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* Enlace directo a un cuestionario: magicbysoraya.github.io/#presupuesto-paris */
+function hashForm(){const m=location.hash.match(/^#presupuesto-(\w+)$/);if(m&&DESTF[m[1]]){document.getElementById('destinos').scrollIntoView();presuForm(m[1])}}
+hashForm();window.addEventListener('hashchange',hashForm);
 </script>
 </body>
 </html>
