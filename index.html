@@ -544,7 +544,7 @@ function openModal(title,html){const bx=modal.querySelector('.box');bx.classList
 function closeModal(){modal.classList.remove('on');mbody.innerHTML='';document.body.style.overflow=''}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-form]');
-  if(f){presuForm(f.dataset.form);return}
+  if(f){presuForm(f.dataset.form,f.dataset.ev);return}
   const g=e.target.closest('[data-guia]');
   if(g&&GUIA_URL){e.preventDefault();guiaForm(g.dataset.guia);return}
   if(e.target.closest('[data-legal]')){e.preventDefault();openModal('Privacidad y aviso legal',LEGAL);return}
@@ -605,9 +605,10 @@ function fechaSel(id,l,req){const y=new Date().getFullYear(),o=(v,t)=>`<option v
 /* Devuelve la fecha como aaaa-mm-dd, '' si está vacía o 'mal' si está a medias o no existe (31 de febrero…) */
 function fechaVal(id){const d=document.getElementById(id+'d').value,m=document.getElementById(id+'m').value,a=document.getElementById(id+'a').value;
   if(!d&&!m&&!a)return'';if(!d||!m||!a)return'mal';const f=new Date(+a,+m-1,+d);return f.getMonth()===+m-1?`${a}-${m}-${d}`:'mal'}
-function presuForm(k){const [t,extra]=DESTF[k];let i=0;
+function presuForm(k,ev){const [t,extra]=DESTF[k];let i=0;const E=ev!=null&&ev!==''?EVS[+ev]:null;
   openModal('Presupuesto · '+t,`<form class="gf pf" id="pf" novalidate>
   <p class="in">Cuéntame cómo imagináis vuestro viaje a <b>${t}</b> y te preparo un presupuesto a medida, sin compromiso.</p>
+  ${E?`<div style="background:#fff;border:1px solid rgba(193,154,91,.55);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14.5px"><span style="font-family:Cz;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)">Época elegida</span><br><b style="color:var(--b)">${E[3]}</b> · ${E[2].toLowerCase()}<br><span style="font-size:13px;color:#6b5d55">He marcado el mes en que suele empezar. Cámbialo si preferís otra fecha.</span></div>`:''}
   <h5>Sobre ti</h5>
   <label for="pn">Nombre y apellidos <span class="req">*</span></label><input type="text" id="pn" autocomplete="name" maxlength="80">
   <div class="two row2"><div class="q"><label for="pe">Email <span class="req">*</span></label><input type="email" id="pe" autocomplete="email" maxlength="120" style="margin-bottom:0"></div>
@@ -638,6 +639,8 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
   <p class="err" id="perr" hidden></p>
   <button class="btn" type="submit">Enviar solicitud ✦</button></form>`);
   const fm=document.getElementById('pf');fm.dataset.k=k;
+  if(E){fm.dataset.ev=ev;const r=fm.querySelector('input[name="fq"][value="Solo sé el mes"]');r.checked=true;document.getElementById('bmes').hidden=false;
+    const now=new Date(),y=Math.max(2027,now.getFullYear()+(E[0]-1<now.getMonth()?1:0));document.getElementById('pmm').value=String(E[0]-1);document.getElementById('pma').value=String(y)}
   fm.addEventListener('input',e=>{if(e.target.id==='pk')document.getElementById('qedades').hidden=!(+e.target.value>0);
     if(e.target.name==='fv')document.getElementById('qciu').hidden=e.target.value!=='Necesito vuelos';
     if(e.target.name==='fq'){document.getElementById('bfechas').hidden=e.target.value!=='Tengo fechas concretas';document.getElementById('bmes').hidden=e.target.value!=='Solo sé el mes'}
@@ -649,6 +652,7 @@ function presuForm(k){const [t,extra]=DESTF[k];let i=0;
 function presuDatos(fm){const R=[],v=id=>document.getElementById(id).value.trim();
   const fecha=x=>x?x.split('-').reverse().join('/'):'';
   R.push(['Nombre y apellidos',v('pn')],['Email',v('pe')],['WhatsApp',v('pw')]);
+  if(fm.dataset.ev){const E=EVS[+fm.dataset.ev];if(E)R.push(['Época que le interesa',E[3]+' ('+E[2].toLowerCase()+')'])}
   const modo=(fm.querySelector('input[name="fq"]:checked')||{}).value||'';
   if(modo==='Tengo fechas concretas')R.push(['Fecha de ida',fechaVal('pi')],['Fecha de vuelta',fechaVal('pv')]);
   else if(modo==='Solo sé el mes'){const m=MESES_ES[+v('pmm')];R.push(['¿Cuándo os gustaría viajar?',m[0].toUpperCase()+m.slice(1)+' de '+v('pma')])}
@@ -767,7 +771,7 @@ const EVS=[
  [11,'crucero','Noviembre y diciembre','Navidad en alta mar','Árboles de Navidad, personajes con trajes navideños y celebraciones especiales a bordo.']];
 let calF='';
 function calShow(){document.getElementById('cfil').innerHTML=[['','Todos'],...Object.entries(CALD)].map(([k,l])=>`<button type="button" data-cf="${k}" class="${k===calF?'on':''}">${l}</button>`).join('');
-  document.getElementById('cal').innerHTML=EVS.filter(e=>!calF||e[1]===calF).map(([,k,w,t,x])=>`<div class="ev"><div class="when">${w}</div><h3>${t}</h3><div class="dst">${CALD[k]}</div><p>${x}</p><button class="btn small" data-form="${k}">Presupuesto para estas fechas</button></div>`).join('')}
+  document.getElementById('cal').innerHTML=EVS.filter(e=>!calF||e[1]===calF).map(e=>{const [,k,w,t,x]=e;return`<div class="ev"><div class="when">${w}</div><h3>${t}</h3><div class="dst">${CALD[k]}</div><p>${x}</p><button class="btn small" data-form="${k}" data-ev="${EVS.indexOf(e)}">Presupuesto para estas fechas</button></div>`}).join('')}
 document.getElementById('cfil').addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b){calF=b.dataset.cf;calShow()}});
 calShow();
 /* Enlace directo a un cuestionario: magicbysoraya.github.io/#presupuesto-paris */
