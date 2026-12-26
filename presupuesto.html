@@ -68,6 +68,8 @@ textarea:focus{outline:2px solid var(--gl);border-color:var(--g)}
 .b1{background:var(--b);color:#fff;box-shadow:0 8px 20px rgba(116,7,42,.25)}
 .b2{background:#fff;color:var(--b);border:1.5px solid var(--b)}
 .b1:disabled,.b2:disabled{opacity:.6}
+.cond{margin-top:4px}.cond summary{cursor:pointer;color:var(--b);font-weight:600;font-size:14.5px}.cond .ct{white-space:pre-line;font-size:13px;color:#5e5650;line-height:1.5;margin-top:10px;max-height:340px;overflow:auto;background:#fbf7f1;border-radius:12px;padding:12px}.cond h4{margin:12px 0 4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--b)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.45;cursor:pointer}.chk input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--b)}
 .done{background:#f2f8f3;border:1px solid #b9d9c0;border-radius:18px;padding:18px;text-align:center}
 .done h3{font-family:Cg,serif;font-size:26px;color:#2f6b3d;margin:0 0 6px}
 .done p{margin:0;font-size:14.5px;line-height:1.5}
@@ -119,25 +121,30 @@ else{
    <div class="sec"><h2>Precio</h2>${opts?`<p class="note" style="margin:0 0 10px">Elige la opción que prefieras:</p>${opts.map((o,i)=>`<label class="opt"><input type="radio" name="op" value="${es(o[0])}" ${i===0?'checked':''}><span>${es(o[0])}</span><b>${es(o[1])}</b></label>`).join('')}`:`<div class="tot">${es(D.tt||'')}</div><p class="note" style="text-align:center;margin-top:0">Precio total para todos los viajeros</p>`}
    ${D.v?`<p class="note" style="text-align:center">${caducado?'':'Presupuesto válido hasta el '+fl(D.v)+'.'} Tenéis todos los detalles en el PDF que os he enviado.</p>`:''}
    ${caducado?`<div class="warn">Este presupuesto caducó el ${fl(D.v)}. Puedes responder igualmente: revisaré la disponibilidad y el precio actual antes de reservar.</div>`:''}</div>
+   ${D.fp||D.cg?`<div class="sec"><h2>Forma de pago y condiciones</h2><details class="cond"><summary>Leer la forma de pago y las condiciones</summary><div class="ct">${D.fp?`<h4>Forma de pago</h4>${es(D.fp)}`:''}${D.cg?`<h4>Condiciones</h4>${es(D.cg)}`:''}</div></details></div>`:''}
    <div class="sec" id="resp"></div>`;
+  const HC=!!(D.fp||D.cg);
   const resp=document.getElementById('resp');
   function form(){resp.innerHTML=`<h2>¿Qué os parece?</h2>
     <textarea id="com" maxlength="600" placeholder="Si quieres, añade un comentario o cuéntame tus dudas (opcional)"></textarea>
+    ${HC?'<label class="chk"><input type="checkbox" id="cok"><span>He leído y acepto la forma de pago y las condiciones del presupuesto.</span></label><div id="cwarn"></div>':''}
     <div class="acts"><button class="b1" data-r="acepto">Acepto el presupuesto</button><button class="b2" data-r="dudas">Tengo dudas o quiero cambiar algo</button></div>
     <p class="note">Aceptar no supone ningún pago todavía. Comprobaré la disponibilidad, haré la reserva y te enviaré la confirmación con los pasos para el pago.</p>`}
   function hecho(a,again){const ok=a.r==='acepto',txt=ok?`¡Hola Soraya! Acabo de aceptar el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}${a.o?' · '+a.o:''}.`:`¡Hola Soraya! Tengo algunas dudas sobre el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}.`;
-    resp.innerHTML=`<div class="done"><h3>${ok?'¡Qué ilusión!':'¡Gracias por contármelo!'}</h3><p>${ok?'He recibido que aceptáis el presupuesto'+(a.o?' (<b>'+es(a.o)+'</b>)':'')+'. Ahora compruebo la disponibilidad, hago la reserva y te escribo con la confirmación.':'He recibido tu mensaje. Te escribo muy pronto para resolver tus dudas y ajustar lo que haga falta.'}</p>
+    resp.innerHTML=`<div class="done"><h3>${ok?'¡Qué ilusión!':'¡Gracias por contármelo!'}</h3><p>${ok?'He recibido que aceptáis el presupuesto'+(a.o?' (<b>'+es(a.o)+'</b>)':'')+(a.cd?' y sus condiciones':'')+'. Ahora compruebo la disponibilidad, hago la reserva y te escribo con la confirmación.':'He recibido tu mensaje. Te escribo muy pronto para resolver tus dudas y ajustar lo que haga falta.'}</p>
       ${again?`<p class="note">Respuesta enviada el ${new Date(a.ts).toLocaleDateString('es-ES')}.</p>`:''}${waBtn(txt,'Escribirme por WhatsApp')}<br><a class="lnk" href="#" id="cambiar">Cambiar mi respuesta</a></div>`;
     document.getElementById('cambiar').onclick=e=>{e.preventDefault();form()}}
   let prev=null;try{prev=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
   if(prev)hecho(prev,true);else form();
   resp.addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;
     const r=b.dataset.r,op=(document.querySelector('input[name=op]:checked')||{}).value||'',com=document.getElementById('com').value.trim();
+    const cok=document.getElementById('cok'),cd=r==='acepto'&&!!(cok&&cok.checked);
+    if(r==='acepto'&&cok&&!cok.checked){document.getElementById('cwarn').innerHTML='<div class="warn">Para aceptar el presupuesto, marca primero que has leído la forma de pago y las condiciones.</div>';cok.focus();return}
     resp.querySelectorAll('button').forEach(x=>x.disabled=true);b.textContent='Enviando…';
-    const a={r,o:op,c:com,ts:new Date().toISOString()};let ok=false;
-    try{const res=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'aceptacion',id:D.i,ref:D.r||'',nombre:D.n||'',viaje:D.t||dn,respuesta:r,opcion:op,comentario:com})});const d=await res.json();ok=!!(d&&d.ok)}catch(x){}
+    const a={r,o:op,c:com,cd,ts:new Date().toISOString()};let ok=false;
+    try{const res=await fetch(GUIA_URL,{method:'POST',body:JSON.stringify({tipo:'aceptacion',id:D.i,ref:D.r||'',nombre:D.n||'',viaje:D.t||dn,respuesta:r,opcion:op,comentario:com,condiciones:cd})});const d=await res.json();ok=!!(d&&d.ok)}catch(x){}
     if(ok){try{localStorage.setItem(LS,JSON.stringify(a))}catch(x){}hecho(a,false)}
-    else{const txt=(r==='acepto'?`¡Hola Soraya! Acepto el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}${op?' · '+op:''}.`:`¡Hola Soraya! Tengo dudas sobre el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}.`)+(com?' '+com:'');
+    else{const txt=(r==='acepto'?`¡Hola Soraya! Acepto el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}${op?' · '+op:''}.${cd?' He leído y acepto la forma de pago y las condiciones.':''}`:`¡Hola Soraya! Tengo dudas sobre el presupuesto «${D.t||dn}»${D.r?' ('+D.r+')':''}.`)+(com?' '+com:'');
       resp.innerHTML=`<div class="warn" style="text-align:center">No se ha podido enviar tu respuesta desde aquí. Envíamela por WhatsApp con un toque:<br>${waBtn(txt,'Enviar por WhatsApp')}<br><a class="lnk" href="#" id="cambiar">Volver</a></div>`;
       document.getElementById('cambiar').onclick=ev=>{ev.preventDefault();form()}}});
 }
